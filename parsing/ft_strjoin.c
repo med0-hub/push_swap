@@ -6,22 +6,12 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 12:57:34 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/11/29 18:08:52 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:12:00 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 #include <stdlib.h>
-
-int	ft_strlen(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-		i++;
-	return (i);
-}
 
 void	ft_strcat(char *dest, char *src)
 {
