@@ -6,11 +6,11 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 21:21:58 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/01 09:03:47 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:08:30 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "push_swap.h"
 
 int	is_valid(char *str)
 {

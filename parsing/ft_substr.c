@@ -6,11 +6,11 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:08:29 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/11/30 14:10:23 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:04:40 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "push_swap.h"
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {

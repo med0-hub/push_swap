@@ -6,11 +6,11 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 12:57:34 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/11/30 14:12:00 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:04:49 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "push_swap.h"
 #include <stdlib.h>
 
 void	ft_strcat(char *dest, char *src)

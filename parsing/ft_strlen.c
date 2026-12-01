@@ -6,11 +6,11 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:10:47 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/11/30 14:27:47 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:04:43 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "push_swap.h"
 
 int	ft_strlen(const char *str)
 {
