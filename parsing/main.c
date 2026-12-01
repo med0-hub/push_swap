@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/11/30 14:31:30 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/01 09:13:42 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,18 @@
 
 int main(int ac, char **av)
 {
-	int i = 1;
-	char *str = ft_strjoin(ac, av, " ");
+	int i = 0;
+	char *str = ft_strjoin(ac - 1, av + 1, " ");
+	printf("Joined string: [%s]\n", str);
+	if (is_valid(str) == 1)
+	{
+		printf("error!");
+		return (1);
+	}
+		
 	char **sstr = ft_split(str, ' ');
 
-	while (i < ac)
+	while (i < ac - 1)
 	{
 		printf("%ld\n", ft_atoi(sstr[i]));
 		free(sstr[i]);
