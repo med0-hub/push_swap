@@ -6,7 +6,7 @@
 #    By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 11:29:53 by mbelarab          #+#    #+#              #
-#    Updated: 2026/12/01 12:53:24 by mbelarab         ###   ########.fr        #
+#    Updated: 2026/12/01 15:58:19 by mbelarab         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,8 @@ SRCS	= parsing/check_nember.c \
 		parsing/ft_substr.c \
 		parsing/is_valid.c \
 		parsing/main.c \
-		parsing/parsing.c
+		parsing/parsing.c \
+		parsing/parse_flags.c 
 
 OBJS	= $(SRCS:.c=.o)
 

@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/01 11:28:38 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:58:50 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,19 @@ int main(int ac, char **av)
 	// 	i++;
 	// }
 	// free(str);
-
-	parsing(av + 1, ac - 1);
+	t_config config;
+	//parsing(av + 1, ac - 1);
+	
+	parse_flags(&config, av + 1, ac - 1);
+	if (config.strategy == 1)
+		printf("simple");
+	else if (config.strategy == 2)
+		printf("medium");
+	else if (config.strategy == 3)
+		printf("complex");
+	else if (config.strategy == 0)
+		printf("adptive");
+	if (config.bench == 1)
+		printf("simple");
 	return (0);
 }
