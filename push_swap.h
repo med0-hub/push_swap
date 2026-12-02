@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:01:16 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/01 15:53:40 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:04:35 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,12 @@
 
 # include <stdlib.h>
 # include <stdio.h>
+# include <stdbool.h>
 
 typedef struct s_config
 {
+	bool if_strategy;
+	bool if_bench;
     int strategy;
     int bench;
 } t_config;
@@ -30,6 +33,6 @@ char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		is_valid(char *str);
 int		check_nember(char **str, int size);
 void	parsing(char **str, int size);
-void	parse_flags(t_config *config, char **str, int size);
+int		parse_flags(t_config *config, char **str, int size);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/01 15:58:50 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:10:32 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,10 @@ int main(int ac, char **av)
 	t_config config;
 	//parsing(av + 1, ac - 1);
 	
-	parse_flags(&config, av + 1, ac - 1);
-	if (config.strategy == 1)
+	int i = parse_flags(&config, av + 1, ac - 1);
+	if (i == -1)
+		printf("error");
+	else if (config.strategy == 1)
 		printf("simple");
 	else if (config.strategy == 2)
 		printf("medium");
@@ -47,6 +49,7 @@ int main(int ac, char **av)
 	else if (config.strategy == 0)
 		printf("adptive");
 	if (config.bench == 1)
-		printf("simple");
+		printf("bench");
+	printf("\n%d", i);
 	return (0);
 }
