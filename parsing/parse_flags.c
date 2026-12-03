@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:17:20 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/02 14:14:18 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:20:42 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void init_strategy(t_config *config)
 {
-	(config)->if_strategy = false;	
+	(config)->if_strategy = false;
 	(config)->if_bench = false;
 	(config)->strategy = 0;	
 	(config)->bench = 0;

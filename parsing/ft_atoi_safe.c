@@ -1,22 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_atoi.c                                          :+:      :+:    :+:   */
+/*   ft_atoi_safe.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:03:14 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/01 11:41:05 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:35:38 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-long	ft_atoi(const char *nptr)
+long	ft_atoi_safe(const char *nptr, int *number)
 {
 	size_t	i;
 	int		sign;
-	int		res;
+	long	res;
 
 	i = 0;
 	sign = 1;
@@ -34,7 +34,8 @@ long	ft_atoi(const char *nptr)
 		res = res * 10 + (nptr[i] - '0');
 		i++;
 	}
-	if ((sign * res) > 2147483647 || (sign * res) < -2147483648)
-		return (111111111111);
-	return (sign * res);
+	res = res * sign;
+	if (res > 2147483647 || res < -2147483648)
+		*number = 1;
+	return (res);
 }
