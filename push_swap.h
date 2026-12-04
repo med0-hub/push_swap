@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:01:16 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/03 16:10:08 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:15:06 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,6 @@ int		is_valid(char *str);
 int		check_nember(char **str, int size);
 void	parsing(char **str, int size);
 int		parse_flags(t_config *config, char **str, int size);
+int		parse_nembers(char **str, int size, int start);
 
 #endif

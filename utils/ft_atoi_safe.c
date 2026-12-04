@@ -6,21 +6,25 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:03:14 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/03 15:35:38 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:39:55 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+void	init_nbrs(int *i, int *sign, long *res)
+{
+	*i = 0;
+	*sign = 1;
+	*res = 0;
+}
 long	ft_atoi_safe(const char *nptr, int *number)
 {
-	size_t	i;
+	int		i;
 	int		sign;
 	long	res;
 
-	i = 0;
-	sign = 1;
-	res = 0;
+	init_nbrs(&i, &sign, &res);
 	while (nptr[i] == 32 || (nptr[i] >= 9 && nptr[i] <= 13))
 		i++;
 	if (nptr[i] == '-' || nptr[i] == '+')
@@ -32,10 +36,12 @@ long	ft_atoi_safe(const char *nptr, int *number)
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
 		res = res * 10 + (nptr[i] - '0');
+		if ((res * sign) > 2147483647 || (res * sign) < -2147483648)
+		{
+			*number = 1;
+			return (res * sign);
+		}
 		i++;
 	}
-	res = res * sign;
-	if (res > 2147483647 || res < -2147483648)
-		*number = 1;
-	return (res);
+	return (res * sign);
 }

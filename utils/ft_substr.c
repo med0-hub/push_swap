@@ -1,41 +1,40 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_nember.c                                     :+:      :+:    :+:   */
+/*   ft_substr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:07:03 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/01 11:13:23 by mbelarab         ###   ########.fr       */
+/*   Created: 2026/11/30 14:08:29 by mbelarab          #+#    #+#             */
+/*   Updated: 2026/12/03 23:42:37 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_nember(char *str)
+char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	int	i;
+	char	*str;
+	size_t	i;
+	size_t	slen;
 
+	if (!s)
+		return (NULL);
+	slen = ft_strlen(s);
+	if (start >= slen)
+		return (NULL);
+	if (len > slen - start)
+		len = slen - start;
+	str = malloc(sizeof(char) * len + 1);
+	if (!str)
+		return (NULL);
 	i = 0;
-	while (str[i])
+	while (s[start] && i < len)
 	{
-		if (str[i] >= '0' && str[i] <= '9')
-			return (1);
+		str[i] = s[start];
 		i++;
+		start++;
 	}
-	return (0);
-}
-
-int	check_nember(char **str, int size)
-{
-	int i;
-
-	i = 0;
-	while (i < size)
-	{
-		if (is_nember(str[i]) == 1)
-			return (i);
-		i++;
-	}
-	return (-1);
+	str[i] = '\0';
+	return (str);
 }

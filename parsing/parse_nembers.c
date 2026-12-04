@@ -1,38 +1,40 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   is_valid.c                                         :+:      :+:    :+:   */
+/*   parse_nembers.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 21:21:58 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/01 11:08:30 by mbelarab         ###   ########.fr       */
+/*   Created: 2026/12/03 16:50:50 by mbelarab          #+#    #+#             */
+/*   Updated: 2026/12/03 23:47:10 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_valid(char *str)
+int	parse_nembers(char **str, int size, int start)
 {
-	int	i;
+	char	*ptr_join;
+	char	**ptr_split;
+	int		i;
 
-	i = 0;
-	while (str[i])
+	ptr_join = ft_strjoin(size, str, " ");
+	if (!ptr_join)
+		return (-1);
+	ptr_split = ft_split(ptr_join, ' ');
+	if (!ptr_split)
 	{
-		if ((str[i] < '0' || str[i] > '9') 
-			&& str[i] != 32
-			&& (str[i] < 9 || str[i] > 13)
-			&& (str[i] != '-' && str[i] != '+'))
-			return (1);
-		if (str[i] == '-' || str[i] == '+')
-		{
-			if (str[i + 1] < '0' || str[i + 1] > '9')
-				return (1);
-			if (i > 0 && str[i - 1] != ' '
-				&& (str[i - 1] < 9 || str[i - 1] > 13))
-				return (1);
-		}
-			i++;
+		free(ptr_join);
+		return (-1);
+	}
+	i = 0;
+	while (i < size)
+	{
+		if (is_valid(ptr_split[i]) == 1)
+			return (-1);
+		printf("%ld\n", ft_atoi(ptr_split[i]));
+		free(ptr_split[i]);
+		i++;
 	}
 	return (0);
 }
