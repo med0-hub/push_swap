@@ -6,13 +6,13 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:50:50 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/03 23:47:10 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:55:12 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	parse_nembers(char **str, int size, int start)
+int	parse_nembers(char **str, int size, int start, t_node **stack)
 {
 	char	*ptr_join;
 	char	**ptr_split;
@@ -32,7 +32,8 @@ int	parse_nembers(char **str, int size, int start)
 	{
 		if (is_valid(ptr_split[i]) == 1)
 			return (-1);
-		printf("%ld\n", ft_atoi(ptr_split[i]));
+		if (fill_data(stack, ptr_split[i]) == 1)
+			return (free(ptr_split[i]), -1);
 		free(ptr_split[i]);
 		i++;
 	}

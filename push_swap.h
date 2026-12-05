@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:01:16 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/03 23:15:06 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:03:53 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,24 @@
 
 typedef struct s_config
 {
-	bool if_strategy;
-	bool if_bench;
-    int strategy;
-    int bench;
+	bool	if_strategy;
+	bool	if_bench;
+    int		strategy;
+    int		bench;
 } t_config;
+
+typedef struct s_node
+{
+	int				value;
+	struct s_node	*next;
+}	t_node;
+
+typedef struct s_data
+{
+    t_node		*a;
+    t_node		*b;
+    t_config	config;
+}   t_data;
 
 char	*ft_strjoin(int size, char **strs, char *sep);
 char	**ft_split(char const *s, char c);
@@ -32,8 +45,16 @@ long	ft_atoi_safe(const char *nptr, int *number);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		is_valid(char *str);
 int		check_nember(char **str, int size);
-void	parsing(char **str, int size);
+int		parsing(char **str, int size, t_data *data);
 int		parse_flags(t_config *config, char **str, int size);
-int		parse_nembers(char **str, int size, int start);
+int		parse_nembers(char **str, int size, int start, t_node **stack);
+int		check_dup(int nbr, t_node *node);
+int		fill_data(t_node **stack, char *str);
+
+t_node	*stack_new(int value);
+t_node	*stack_last(t_node *stack);
+void	stack_add_back(t_node **stack, t_node *new);
+int		stack_size(t_node *node);
+void	stack_clear(t_node **node);
 
 #endif

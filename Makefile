@@ -6,7 +6,7 @@
 #    By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 11:29:53 by mbelarab          #+#    #+#              #
-#    Updated: 2026/12/01 15:58:19 by mbelarab         ###   ########.fr        #
+#    Updated: 2026/12/05 15:05:57 by mbelarab         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,16 +16,24 @@ NAME	= push_swap
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror -I.
 
-SRCS	= parsing/check_nember.c \
-		parsing/ft_atoi.c \
-		parsing/ft_split.c \
-		parsing/ft_strjoin.c \
-		parsing/ft_strlen.c \
-		parsing/ft_substr.c \
-		parsing/is_valid.c \
-		parsing/main.c \
+SRCS	= main.c \
+		parsing/parse_flags.c \
+		parsing/parse_nembers.c \
 		parsing/parsing.c \
-		parsing/parse_flags.c 
+		stack/stack_new.c \
+		stack/stack_add_back.c \
+		stack/stack_last.c \
+		stack/stack_clear.c \
+		stack/stack_size.c \
+		utils/ft_atoi_safe.c \
+		utils/ft_split.c \
+		utils/ft_strjoin.c \
+		utils/ft_strlen.c \
+		utils/ft_substr.c \
+		utils/check_nember.c \
+		utils/is_valid.c \
+		utils/check_dup.c \
+		utils/fill_data.c
 
 OBJS	= $(SRCS:.c=.o)
 

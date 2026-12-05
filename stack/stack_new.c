@@ -7,5 +7,7 @@ t_node	*stack_new(int value)
 	node = malloc(sizeof(t_node));
 	if (!node)
 		return (NULL);
+	node->value = value;
+	node->next = NULL;
 	return (node);
 }
