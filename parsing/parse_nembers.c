@@ -6,13 +6,13 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:50:50 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/05 11:55:12 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:23:22 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	parse_nembers(char **str, int size, int start, t_node **stack)
+int	parse_nembers(char **str, int size, t_node **stack)
 {
 	char	*ptr_join;
 	char	**ptr_split;

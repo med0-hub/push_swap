@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:01:16 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/05 15:03:53 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:24:12 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int		is_valid(char *str);
 int		check_nember(char **str, int size);
 int		parsing(char **str, int size, t_data *data);
 int		parse_flags(t_config *config, char **str, int size);
-int		parse_nembers(char **str, int size, int start, t_node **stack);
+int		parse_nembers(char **str, int size, t_node **stack);
 int		check_dup(int nbr, t_node *node);
 int		fill_data(t_node **stack, char *str);
 
