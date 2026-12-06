@@ -17,6 +17,5 @@ int fill_data(t_node **stack, char *str)
 	if (!node)
 		return (-1);
 	stack_add_back(stack, node);
-	printf("%d\n", (*stack)->value);
 	return (0);
 }
