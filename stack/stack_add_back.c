@@ -6,7 +6,6 @@ void	stack_add_back(t_node **stack, t_node *new)
 		return ;
 	if (!*stack)
 	{
-		printf("#\n");
 		*stack = new;
 		return ;
 	}
