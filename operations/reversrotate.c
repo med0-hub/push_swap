@@ -6,58 +6,45 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 18:23:34 by username         #+#    #+#              */
-/*   Updated: 2026/11/28 18:26:36 by username        ###   ########.fr        */
+/*   Updated: 2026/12/10 20:35:32 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Moves the last node of stack A to the top. */
+int	roverserotate(t_node **node)
+{
+	t_node	*temp;
+	t_node	*cat;
+
+	if (!node || !*node || !(*node)->next)
+		return (0);
+	temp = *node;
+	while (temp->next)
+	{
+		cat = temp;
+		temp = temp->next;
+	}
+	cat->next = NULL;
+	temp->next = *node;
+	*node = temp;
+	return (1);
+}
 
 void	rra(t_node **a)
 {
-	t_node	*temp;
-	t_node	*cat;
-
-	if (!a || !*a || !(*a)->next)
-		return ;
-	temp = *a;
-	while (temp->next)
-	{
-		cat = temp;
-		temp = temp->next;
-	}
-	cat->next = NULL;
-	temp->next = *a;
-	*a = temp;
-	write(1, "rra\n", 4);
+	if (roverserotate(a))
+		write(1, "rra\n", 4);
 }
-
-/* Moves the last node of stack B to the top. */
 
 void	rrb(t_node **b)
 {
-	t_node	*temp;
-	t_node	*cat;
-
-	if (!b || !*b || !(*b)->next)
-		return ;
-	temp = *b;
-	while (temp->next)
-	{
-		cat = temp;
-		temp = temp->next;
-	}
-	cat->next = NULL;
-	temp->next = *b;
-	*b = temp;
-	write(1, "rrb\n", 4);
+	if (roverserotate(b))
+		write(1, "rrb\n", 4);
 }
-
-/* Performs reverse rotation on both stacks A and B. */
 
 void	rrr(t_node **a, t_node **b)
 {
-	rra(a);
-	rrb(b);
+	if (roverserotate(a) || roverserotate(b))
+		write(1, "rrr\n", 4);
 }

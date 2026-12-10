@@ -1,18 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: yaait-sa <yaait-sa@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 18:28:11 by username          #+#    #+#             */
-/*   Updated: 2026/12/06 23:15:33 by yaait-sa         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/28 18:28:11 by username         #+#    #+#              */
+/*   Updated: 2026/12/10 20:35:37 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-/* Moves the top node from stack B to the top of stack A. */
 
 void	pa(t_node **b, t_node **a)
 {
@@ -28,8 +26,6 @@ void	pa(t_node **b, t_node **a)
 	*b = temp_b;
 	write(1, "pa\n", 3);
 }
-
-/* Moves the top node from stack A to the top of stack B. */
 
 void	pb(t_node **a, t_node **b)
 {

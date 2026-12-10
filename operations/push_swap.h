@@ -5,6 +5,18 @@
 /*                                                   +:+ +:+         +:+      */
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/10 20:35:26 by username         #+#    #+#              */
+/*   Updated: 2026/12/10 20:35:26 by username        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 18:30:56 by username         #+#    #+#              */
 /*   Updated: 2026/11/28 18:31:03 by username        ###   ########.fr        */
 /*                                                        :::      ::::::::   */
@@ -35,7 +47,7 @@ t_node	*lstnew(int value);
 void	pa(t_node **b, t_node **a);
 void	pb(t_node **a, t_node **b);
 void	rra(t_node **a);
-void	rrb(t_node **b); 
+void	rrb(t_node **b);
 void	rrr(t_node **a, t_node **b);
 void	ra(t_node **a);
 void	rb(t_node **b);
@@ -43,7 +55,7 @@ void	rr(t_node **a, t_node **b);
 void	sa(t_node **a);
 void	sb(t_node **b);
 void	ss(t_node **a, t_node **b);
-void    set_index(t_node *stack);
+void	set_index(t_node *stack);
 void	sortmedium(t_node **stack_a, t_node **stack_b);
 
 #endif

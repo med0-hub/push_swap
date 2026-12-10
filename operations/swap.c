@@ -6,50 +6,41 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 18:29:06 by username         #+#    #+#              */
-/*   Updated: 2026/11/28 18:30:37 by username        ###   ########.fr        */
+/*   Updated: 2026/12/10 20:35:41 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Swaps the first two nodes of stack A. */
+int	swap(t_node **node)
+{
+	t_node	*first;
+	t_node	*second;
+
+	if (!node || !*node || !(*node)->next)
+		return (0);
+	first = *node;
+	second = (*node)->next;
+	first->next = second->next;
+	*node = second;
+	(*node)->next = first;
+	return (1);
+}
 
 void	sa(t_node **a)
 {
-	t_node	*first;
-	t_node	*second;
-
-	if (!a || !*a || !(*a)->next)
-		return ;
-	first = *a;
-	second = (*a)->next;
-	first->next = second->next;
-	*a = second;
-	(*a)->next = first;
-	write(1, "sa\n", 3);
+	if (swap(a))
+		write(1, "sa\n", 3);
 }
-
-/* Swaps the first two nodes of stack B. */
 
 void	sb(t_node **b)
 {
-	t_node	*first;
-	t_node	*second;
-
-	if (!b || !*b || !(*b)->next)
-		return ;
-	first = *b;
-	second = (*b)->next;
-	first->next = second->next;
-	*b = second;
-	(*b)->next = first;
-	write(1, "sb\n", 3);
+	if (swap(b))
+		write(1, "sb\n", 3);
 }
-
-/* Performs a swap on both stacks A and B. */
 
 void	ss(t_node **a, t_node **b)
 {
-	sa(a);
-	sb(b);
+	if (swap(a) || swap(b))
+		write(1, "ss\n", 3);
 }
