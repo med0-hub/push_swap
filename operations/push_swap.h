@@ -1,6 +1,5 @@
 /* ************************************************************************** */
 /*                                                                            */
-<<<<<<< HEAD
 /*                                                       :::      ::::::::    */
 /*   push_swap.h                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
@@ -8,7 +7,6 @@
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 18:30:56 by username         #+#    #+#              */
 /*   Updated: 2026/11/28 18:31:03 by username        ###   ########.fr        */
-=======
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
@@ -16,7 +14,6 @@
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:30:56 by username          #+#    #+#             */
 /*   Updated: 2026/12/01 20:12:16 by yaait-sa         ###   ########.fr       */
->>>>>>> 19ac9ea (simple sort done 90%)
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,24 +21,21 @@
 # define PUSH_SWAP_H
 
 # include <stdio.h>
-<<<<<<< HEAD
-=======
 # include <stdlib.h>
 # include <unistd.h>
->>>>>>> 19ac9ea (simple sort done 90%)
 
 typedef struct s_node
 {
 	int				value;
+	int				index;
 	struct s_node	*next;
 }	t_node;
 
-<<<<<<< HEAD
-=======
+t_node	*lstnew(int value);
 void	pa(t_node **b, t_node **a);
 void	pb(t_node **a, t_node **b);
 void	rra(t_node **a);
-void	rrb(t_node **b);
+void	rrb(t_node **b); 
 void	rrr(t_node **a, t_node **b);
 void	ra(t_node **a);
 void	rb(t_node **b);
@@ -49,6 +43,7 @@ void	rr(t_node **a, t_node **b);
 void	sa(t_node **a);
 void	sb(t_node **b);
 void	ss(t_node **a, t_node **b);
-t_node *lstnew(int content);
->>>>>>> 19ac9ea (simple sort done 90%)
+void    set_index(t_node *stack);
+void	sortmedium(t_node **stack_a, t_node **stack_b);
+
 #endif
