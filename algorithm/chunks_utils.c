@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   chunks_utils.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/10 20:41:45 by username         #+#    #+#              */
+/*   Updated: 2026/12/10 20:41:45 by username        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	sqrt_ceil(int n)
@@ -13,6 +25,7 @@ int	sqrt_ceil(int n)
 	}
 	return (i);
 }
+
 int	stack_size(t_node *stack)
 {
 	int	size;
@@ -25,32 +38,34 @@ int	stack_size(t_node *stack)
 	}
 	return (size);
 }
-int find_pos(t_node *lst, int value)
+
+int	find_pos(t_node *lst, int value)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	while(lst && lst->index != value)
+	while (lst && lst->index != value)
 	{
 		lst = lst->next;
 		i++;
 	}
 	return (i);
 }
-void mov_max_index_to_top(t_node **b, int max, int size)
+
+void	mov_max_index_to_top(t_node **b, int max, int size)
 {
-	int max_pos;
+	int	max_pos;
 
 	max_pos = find_pos(*b, max);
-    if (max_pos > size / 2)
-    {
-	    while((*b)->index != max)
-                rrb(b);
-    }
-    else
-    {   
-        while((*b)->index != max)
-            rb(b);
-    }
+	if (max_pos > size / 2)
+	{
+		while ((*b)->index != max)
+			rrb(b);
+	}
+	else
+	{
+		while ((*b)->index != max)
+			rb(b);
+	}
 	return ;
 }
