@@ -32,7 +32,7 @@ int	parse_nembers(char **str, int size, t_node **stack)
 	{
 		if (is_valid(ptr_split[i]) == 1)
 			return (-1);
-		if (fill_data(stack, ptr_split[i]) == 1)
+		if (fill_data(stack, ptr_split[i]) == -1)
 			return (free(ptr_split[i]), -1);
 		free(ptr_split[i]);
 		i++;
