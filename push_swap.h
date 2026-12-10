@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:01:16 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/05 15:24:12 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:36:20 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,15 +28,16 @@ typedef struct s_config
 typedef struct s_node
 {
 	int				value;
+    int				index;
 	struct s_node	*next;
 }	t_node;
 
 typedef struct s_data
 {
-    t_node		*a;
-    t_node		*b;
-    t_config	config;
-}   t_data;
+	t_node		*a;
+	t_node		*b;
+	t_config	config;
+}	t_data;
 
 char	*ft_strjoin(int size, char **strs, char *sep);
 char	**ft_split(char const *s, char c);
@@ -50,6 +51,7 @@ int		parse_flags(t_config *config, char **str, int size);
 int		parse_nembers(char **str, int size, t_node **stack);
 int		check_dup(int nbr, t_node *node);
 int		fill_data(t_node **stack, char *str);
+void	indexing(t_node *stack);
 
 t_node	*stack_new(int value);
 t_node	*stack_last(t_node *stack);

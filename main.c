@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/05 15:27:57 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:39:38 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,8 @@ static void	print_stack(t_node *stack)
 	printf("Stack A (%d elements):\n", stack_size(stack));
 	while (current)
 	{
-		printf("%d", current->value);
+		printf("%d-", current->value);
+		printf("%d", current->index);
 		if (current->next)
 			printf(" -> ");
 		current = current->next;

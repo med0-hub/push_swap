@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+         #
+#    By: mbelarab <mbelarab>                        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 11:29:53 by mbelarab          #+#    #+#              #
-#    Updated: 2026/12/05 15:05:57 by mbelarab         ###   ########.fr        #
+#    Updated: 2026/12/10 12:38:06 by mbelarab         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,6 +20,7 @@ SRCS	= main.c \
 		parsing/parse_flags.c \
 		parsing/parse_nembers.c \
 		parsing/parsing.c \
+		parsing/indexing.c \
 		stack/stack_new.c \
 		stack/stack_add_back.c \
 		stack/stack_last.c \
