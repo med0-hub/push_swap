@@ -1,18 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   linkedselection.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: yaait-sa <yaait-sa@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 20:20:05 by username          #+#    #+#             */
-/*   Updated: 2026/12/04 21:24:32 by yaait-sa         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   selectionsort.c                                   :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/01 20:20:05 by username         #+#    #+#              */
+/*   Updated: 2026/12/10 21:02:55 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 /*sa sb ss pa pb ra rb rr rra rrb rrr*/
-
 
 void	sortingdone(t_node **stack_a, t_node **stack_b, int min_pos, int pos)
 {
@@ -73,4 +72,3 @@ void	simplesort(t_node **stack_a, t_node **stack_b)
 	while (*stack_b)
 		pa(stack_b, stack_a);
 }
-
