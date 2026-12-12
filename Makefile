@@ -6,7 +6,7 @@
 #    By: mbelarab <mbelarab>                        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 11:29:53 by mbelarab          #+#    #+#              #
-#    Updated: 2026/12/10 12:38:06 by mbelarab         ###   ########.fr        #
+#    Updated: 2026/12/12 11:24:26 by mbelarab         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,6 +17,10 @@ CC		= cc
 CFLAGS	= -Wall -Wextra -Werror -I.
 
 SRCS	= main.c \
+		operations/push.c \
+		operations/reversrotate.c \
+		operations/rotate.c \
+		operations/swap.c \
 		parsing/parse_flags.c \
 		parsing/parse_nembers.c \
 		parsing/parsing.c \
@@ -34,7 +38,9 @@ SRCS	= main.c \
 		utils/check_nember.c \
 		utils/is_valid.c \
 		utils/check_dup.c \
-		utils/fill_data.c
+		utils/fill_data.c \
+		complex/max_bits.c \
+		complex/complex.c
 
 OBJS	= $(SRCS:.c=.o)
 

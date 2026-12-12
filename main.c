@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/10 12:39:38 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/12 13:09:04 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,22 +15,22 @@
 #include <stdlib.h>
 
 
-static void	print_stack(t_node *stack)
-{
-	t_node	*current;
+// static void	print_stack(t_node *stack)
+// {
+// 	t_node	*current;
 
-	current = stack;
-	printf("Stack A (%d elements):\n", stack_size(stack));
-	while (current)
-	{
-		printf("%d-", current->value);
-		printf("%d", current->index);
-		if (current->next)
-			printf(" -> ");
-		current = current->next;
-	}
-	printf(" -> NULL\n");
-}
+// 	current = stack;
+// 	printf("Stack A (%d elements):\n", stack_size(stack));
+// 	while (current)
+// 	{
+// 		printf("%d-", current->value);
+// 		printf("%d", current->index);
+// 		if (current->next)
+// 			printf(" -> ");
+// 		current = current->next;
+// 	}
+// 	printf(" -> NULL\n");
+// }
 
 int	main(int argc, char **argv)
 {
@@ -50,11 +50,14 @@ int	main(int argc, char **argv)
 		stack_clear(&data.b);
 		return (1);
 	}
-	printf("Parsing successful!\n\n");
-	print_stack(data.a);
-	printf("Strategy: %d\n", data.config.strategy);
-	printf("Bench: %d\n", data.config.bench);
-	stack_clear(&data.a);
-	stack_clear(&data.b);
+
+	if (data.config.strategy == 3)
+		complex(&data.a, data.b);
+	// printf("Parsing successful!\n\n");
+	//print_stack(data.a);
+	// printf("Strategy: %d\n", data.config.strategy);
+	// printf("Bench: %d\n", data.config.bench);
+	// stack_clear(&data.a);
+	// stack_clear(&data.b);
 	return (0);
 }

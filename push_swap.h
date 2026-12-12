@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:01:16 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/10 12:36:20 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:25:01 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdlib.h>
 # include <stdio.h>
 # include <stdbool.h>
+# include <unistd.h>
 
 typedef struct s_config
 {
@@ -39,6 +40,18 @@ typedef struct s_data
 	t_config	config;
 }	t_data;
 
+void	pa(t_node **b, t_node **a);
+void	pb(t_node **a, t_node **b);
+void	rra(t_node **a);
+void	rrb(t_node **b);
+void	rrr(t_node **a, t_node **b);
+void	ra(t_node **a);
+void	rb(t_node **b);
+void	rr(t_node **a, t_node **b);
+void	sa(t_node **a);
+void	sb(t_node **b);
+void	ss(t_node **a, t_node **b);
+
 char	*ft_strjoin(int size, char **strs, char *sep);
 char	**ft_split(char const *s, char c);
 int		ft_strlen(const char *str);
@@ -58,5 +71,8 @@ t_node	*stack_last(t_node *stack);
 void	stack_add_back(t_node **stack, t_node *new);
 int		stack_size(t_node *node);
 void	stack_clear(t_node **node);
+
+int		max_bits(t_node *stack);
+void	complex(t_node **stack_a, t_node *stack_b);
 
 #endif
