@@ -1,8 +1,8 @@
 #!/bin/bash
 
-ARG=$(shuf -i 0-9999 -n 500 | tr '\n' ' ')
+ARG=$(shuf -i 0-9999 -n 100 | tr '\n' ' ')
 
-./push_swap --complex $ARG > ops.txt
+./push_swap --simple $ARG > ops.txt
 
 echo "First operations:"
 head -n 10 ops.txt

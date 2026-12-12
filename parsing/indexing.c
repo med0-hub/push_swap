@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   indexing.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/12 15:32:36 by mbelarab          #+#    #+#             */
+/*   Updated: 2026/12/12 15:32:43 by mbelarab         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	position(t_node *stack, int nbr)
@@ -16,7 +28,7 @@ int	position(t_node *stack, int nbr)
 	return (i);
 }
 
-void indexing(t_node *stack)
+void	indexing(t_node *stack)
 {
 	t_node	*count;
 

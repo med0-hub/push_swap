@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:42:13 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/12 11:40:43 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:33:38 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	count_stack(t_node **stack_a, t_node **stack_b, int bit)
 			pb(stack_a, stack_b);
 		i++;
 	}
-	push_to_a(stack_a, stack_b);	
+	push_to_a(stack_a, stack_b);
 }
 
 void	complex(t_node **stack_a, t_node *stack_b)
@@ -58,5 +58,4 @@ void	complex(t_node **stack_a, t_node *stack_b)
 		count_stack(stack_a, &stack_b, bit);
 		bit++;
 	}
-
 }

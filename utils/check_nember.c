@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_nember.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:07:03 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/03 23:41:45 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:38:06 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	is_nember(char *str)
 
 int	check_nember(char **str, int size)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (i < size)

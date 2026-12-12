@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi_safe.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:03:14 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/03 23:39:55 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:38:56 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	init_nbrs(int *i, int *sign, long *res)
 	*sign = 1;
 	*res = 0;
 }
+
 long	ft_atoi_safe(const char *nptr, int *number)
 {
 	int		i;

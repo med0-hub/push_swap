@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:01:16 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/12 11:25:01 by mbelarab         ###   ########.fr       */
+/*   Created: 2026/12/12 15:41:10 by mbelarab          #+#    #+#             */
+/*   Updated: 2026/12/12 15:42:35 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,14 @@ typedef struct s_config
 {
 	bool	if_strategy;
 	bool	if_bench;
-    int		strategy;
-    int		bench;
-} t_config;
+	int		strategy;
+	int		bench;
+}	t_config;
 
 typedef struct s_node
 {
 	int				value;
-    int				index;
+	int				index;
 	struct s_node	*next;
 }	t_node;
 
@@ -72,7 +72,22 @@ void	stack_add_back(t_node **stack, t_node *new);
 int		stack_size(t_node *node);
 void	stack_clear(t_node **node);
 
+void	sort(t_data *data);
+
 int		max_bits(t_node *stack);
 void	complex(t_node **stack_a, t_node *stack_b);
+
+void	set_index(t_node *stack);
+void	sortmedium(t_node **stack_a, t_node **stack_b);
+void	simplesort(t_node **stack_a, t_node **stack_b);
+int		roverserotate(t_node **node);
+int		rotate(t_node **node);
+int		swap(t_node **node);
+int		is_sorted(t_node **stack_a);
+int		sqrt_ceil(int n);
+int		stack_size(t_node *stack);
+void	mov_max_index_to_top(t_node **b, int max, int size);
+int		find_pos(t_node *lst, int value);
+void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk);
 
 #endif

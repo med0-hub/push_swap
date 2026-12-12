@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   fill_data.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/12 15:38:13 by mbelarab          #+#    #+#             */
+/*   Updated: 2026/12/12 15:38:30 by mbelarab         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-int fill_data(t_node **stack, char *str)
+int	fill_data(t_node **stack, char *str)
 {
 	t_node	*node;
 	int		error;
@@ -8,7 +20,6 @@ int fill_data(t_node **stack, char *str)
 
 	error = 0;
 	nbr = ft_atoi_safe(str, &error);
-	
 	if (error == 1)
 		return (-1);
 	if (check_dup(nbr, *stack) == 1)

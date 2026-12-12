@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   parse_flags.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:17:20 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/02 14:20:42 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:32:19 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void init_strategy(t_config *config)
+void	init_strategy(t_config *config)
 {
 	(config)->if_strategy = false;
 	(config)->if_bench = false;
-	(config)->strategy = 0;	
+	(config)->strategy = 0;
 	(config)->bench = 0;
 }
 
