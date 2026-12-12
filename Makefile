@@ -13,6 +13,7 @@ SRCS	= algorithm/chunksort.c \
 		operations/reversrotate.c \
 		operations/rotate.c \
 		algorithm/chunks_utils.c \
+		disorder/disorder.c \
 		operations/swap.c 
 
 OBJS	= $(SRCS:.c=.o)
