@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   max_bits.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
+/*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:50:05 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/11 18:51:54 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:25:58 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,17 @@
 
 int	max_bits(t_node *stack)
 {
-	t_node	*count;
+	int	size;
+	int	bits;
+	int	c;
 
-	count = stack;
-	while (count != NULL)
+	size = stack_size(stack);
+	bits = size;
+	c = 0;
+	while (bits > 0)
 	{
-		
-		count = count->next;
+		bits = bits >> 1;
+		c++;
 	}
+	return (c);
 }
