@@ -6,12 +6,13 @@ AR = ar rcs
 
 SRCS	= algorithm/chunksort.c \
 		algorithm/selectionsort.c \
-		helprs/lstnew.c \
-		helprs/is_sorted.c \
+		helprs_general/lstnew.c \
+		helprs_general/is_sorted.c \
+		helprs_general/set_index.c \
 		operations/push.c \
 		operations/reversrotate.c \
 		operations/rotate.c \
-		helprs/set_index.c \
+		algorithm/chunks_utils.c \
 		operations/swap.c 
 
 OBJS	= $(SRCS:.c=.o)

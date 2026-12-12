@@ -6,11 +6,11 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/01 20:20:05 by username         #+#    #+#              */
-/*   Updated: 2026/12/10 21:02:55 by username        ###   ########.fr        */
+/*   Updated: 2026/12/11 22:38:15 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "operations/push_swap.h"
 /*sa sb ss pa pb ra rb rr rra rrb rrr*/
 
 void	sortingdone(t_node **stack_a, t_node **stack_b, int min_pos, int pos)

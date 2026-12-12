@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   main.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/11 22:26:06 by username         #+#    #+#              */
+/*   Updated: 2026/12/11 22:26:06 by username        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "operations/push_swap.h"
 
 int	main(void)
@@ -13,7 +25,7 @@ int	main(void)
 	a->next = b;
 	b->next = c;
 	c->next = e;
-	sortmedium(&a, &d);
+	simplesort(&a, &d);
 	while (a)
 	{
 		printf("%d", a->value);

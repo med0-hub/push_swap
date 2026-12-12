@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/10 20:35:26 by username         #+#    #+#              */
-/*   Updated: 2026/12/10 21:00:18 by username        ###   ########.fr        */
+/*   Updated: 2026/12/12 10:00:22 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,14 @@ void	sb(t_node **b);
 void	ss(t_node **a, t_node **b);
 void	set_index(t_node *stack);
 void	sortmedium(t_node **stack_a, t_node **stack_b);
+void	simplesort(t_node **stack_a, t_node **stack_b);
 int		roverserotate(t_node **node);
 int		rotate(t_node **node);
 int		swap(t_node **node);
+int		is_sorted(t_node **stack_a);
+int		sqrt_ceil(int n);
+int		stack_size(t_node *stack);
+void	mov_max_index_to_top(t_node **b, int max, int size);
+int		find_pos(t_node *lst, int value);
+void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk);
 #endif

@@ -6,11 +6,11 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/10 21:02:11 by username         #+#    #+#              */
-/*   Updated: 2026/12/10 21:02:11 by username        ###   ########.fr        */
+/*   Updated: 2026/12/11 22:40:41 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "operations/push_swap.h"
 
 int	is_sorted(t_node **stack_a)
 {
