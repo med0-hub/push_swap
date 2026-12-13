@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:41:10 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 11:21:11 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:49:10 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,9 @@ void	sort(t_data *data);
 
 int		max_bits(t_node *stack);
 void	complex(t_node **stack_a, t_node *stack_b, t_bench *bench);
+int		select_algo(double desorder);
+double	disorder(t_node *stack_a);
+void	adaptive(t_node *stack_a, t_node *stack_b, t_bench *bench, double dis);
 
 void	sortmedium(t_node **stack_a, t_node **stack_b, t_bench *bench);
 void	simplesort(t_node **stack_a, t_node **stack_b, t_bench *bench);
@@ -104,14 +107,13 @@ int		sqrt_ceil(int n);
 int		stack_size(t_node *stack);
 void	mov_max_index_to_top(t_node **b, int max, int size, t_bench *bench);
 int		find_pos(t_node *lst, int value);
-void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk,
-			t_bench *bench);
 
-// int		ft_printf(const char *format, ...);
-// int		ft_putchar(char c);
-// int		ft_putnbr(int n);
-// int		ft_putstr(char *str);
-// int		ft_putnbr_base(unsigned int nbr, char *base);
-// int		ft_putadrs(void *p);
+void	print_disorder(double nbr);
+void	print_strategy(t_config	*config, double desorder);
+
+int		ft_printf(const char *format, ...);
+int		ft_putchar(char c);
+int		ft_putnbr(int n);
+int		ft_putstr(char *str);
 
 #endif

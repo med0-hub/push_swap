@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 11:25:15 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 17:09:33 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,6 @@ int	main(int argc, char **argv)
 		stack_clear(&data.b);
 		return (1);
 	}
-	sort(&data);
-	if (data.config.if_bench)
-		print_bench(&data.bench);
+	sort(&data, dis);
 	return (0);
 }

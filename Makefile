@@ -6,7 +6,7 @@
 #    By: mbelarab <mbelarab>                        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 11:29:53 by mbelarab          #+#    #+#              #
-#    Updated: 2026/12/13 11:21:01 by mbelarab         ###   ########.fr        #
+#    Updated: 2026/12/13 15:23:40 by mbelarab         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,8 +15,6 @@ NAME		= push_swap
 
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror -I.
-
-# Sources
 
 SRCS	= main.c \
 		  operations/push.c \
@@ -36,6 +34,7 @@ SRCS	= main.c \
 		  sort/chunksort.c \
 		  sort/chunks_utils.c \
 		  sort/complex.c \
+		  sort/desorder.c \
 		  sort/sort.c \
 		  utils/ft_atoi_safe.c \
 		  utils/ft_split.c \
@@ -47,13 +46,11 @@ SRCS	= main.c \
 		  utils/is_valid.c \
 		  utils/is_sorted.c \
 		  utils/fill_data.c \
-		  utils/max_bits.c 
-# 		  ft_printf/ft_putchar.c \
-# 		  ft_printf/ft_putnbr.c \
-# 		  ft_printf/ft_putstr.c \
-# 		  ft_printf/ft_putnbr_base.c \
-# 		  ft_printf/ft_putadrs.c \
-# 		  ft_printf/ft_printf.c
+		  utils/max_bits.c \
+ 		  ft_printf/ft_putchar.c \
+ 		  ft_printf/ft_putnbr.c \
+		  ft_printf/ft_putstr.c \
+ 		  ft_printf/ft_printf.c
 
 OBJS		= $(SRCS:.c=.o)
 
