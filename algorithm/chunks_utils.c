@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/10 20:41:45 by username         #+#    #+#              */
-/*   Updated: 2026/12/11 23:20:20 by username        ###   ########.fr        */
+/*   Updated: 2026/12/13 18:49:46 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,11 +60,11 @@ void	mov_max_index_to_top(t_node **b, int max, int size)
 	if (max_pos > size / 2)
 	{
 		while ((*b)->index != max)
-			rrb(b);
+			rb(b);
 	}
 	else
 	{
 		while ((*b)->index != max)
-			rb(b);
+			rrb(b);
 	}
 }
