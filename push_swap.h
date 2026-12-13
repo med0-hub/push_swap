@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:41:10 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/12 15:42:35 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:21:11 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <stdio.h>
 # include <stdbool.h>
 # include <unistd.h>
+# include <stdarg.h>
 
 typedef struct s_config
 {
@@ -33,24 +34,40 @@ typedef struct s_node
 	struct s_node	*next;
 }	t_node;
 
+typedef struct s_bench
+{
+	int sa;
+	int sb;
+	int ss;
+	int pa;
+	int pb;
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+}	t_bench;
+
 typedef struct s_data
 {
 	t_node		*a;
 	t_node		*b;
 	t_config	config;
+	t_bench		bench;
 }	t_data;
 
-void	pa(t_node **b, t_node **a);
-void	pb(t_node **a, t_node **b);
-void	rra(t_node **a);
-void	rrb(t_node **b);
-void	rrr(t_node **a, t_node **b);
-void	ra(t_node **a);
-void	rb(t_node **b);
-void	rr(t_node **a, t_node **b);
-void	sa(t_node **a);
-void	sb(t_node **b);
-void	ss(t_node **a, t_node **b);
+void	pa(t_node **b, t_node **a, t_bench *bench);
+void	pb(t_node **a, t_node **b, t_bench *bench);
+void	rra(t_node **a, t_bench *bench);
+void	rrb(t_node **b, t_bench *bench);
+void	rrr(t_node **a, t_node **b, t_bench *bench);
+void	ra(t_node **a, t_bench *bench);
+void	rb(t_node **b, t_bench *bench);
+void	rr(t_node **a, t_node **b, t_bench *bench);
+void	sa(t_node **a, t_bench *bench);
+void	sb(t_node **b, t_bench *bench);
+void	ss(t_node **a, t_node **b, t_bench *bench);
 
 char	*ft_strjoin(int size, char **strs, char *sep);
 char	**ft_split(char const *s, char c);
@@ -75,19 +92,26 @@ void	stack_clear(t_node **node);
 void	sort(t_data *data);
 
 int		max_bits(t_node *stack);
-void	complex(t_node **stack_a, t_node *stack_b);
+void	complex(t_node **stack_a, t_node *stack_b, t_bench *bench);
 
-void	set_index(t_node *stack);
-void	sortmedium(t_node **stack_a, t_node **stack_b);
-void	simplesort(t_node **stack_a, t_node **stack_b);
+void	sortmedium(t_node **stack_a, t_node **stack_b, t_bench *bench);
+void	simplesort(t_node **stack_a, t_node **stack_b, t_bench *bench);
 int		roverserotate(t_node **node);
 int		rotate(t_node **node);
 int		swap(t_node **node);
 int		is_sorted(t_node **stack_a);
 int		sqrt_ceil(int n);
 int		stack_size(t_node *stack);
-void	mov_max_index_to_top(t_node **b, int max, int size);
+void	mov_max_index_to_top(t_node **b, int max, int size, t_bench *bench);
 int		find_pos(t_node *lst, int value);
-void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk);
+void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk,
+			t_bench *bench);
+
+// int		ft_printf(const char *format, ...);
+// int		ft_putchar(char c);
+// int		ft_putnbr(int n);
+// int		ft_putstr(char *str);
+// int		ft_putnbr_base(unsigned int nbr, char *base);
+// int		ft_putadrs(void *p);
 
 #endif

@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/28 18:28:11 by username         #+#    #+#              */
-/*   Updated: 2026/12/10 20:35:37 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 18:28:11 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 10:21:08 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	pa(t_node **b, t_node **a)
+void	pa(t_node **b, t_node **a, t_bench *bench)
 {
 	t_node	*temp_a;
 	t_node	*temp_b;
@@ -25,9 +25,10 @@ void	pa(t_node **b, t_node **a)
 	*a = temp_a;
 	*b = temp_b;
 	write(1, "pa\n", 3);
+	bench->pa++;
 }
 
-void	pb(t_node **a, t_node **b)
+void	pb(t_node **a, t_node **b, t_bench *bench)
 {
 	t_node	*temp_a;
 	t_node	*temp_b;
@@ -40,4 +41,5 @@ void	pb(t_node **a, t_node **b)
 	*b = temp_b;
 	*a = temp_a;
 	write(1, "pb\n", 3);
+	bench->pb++;
 }

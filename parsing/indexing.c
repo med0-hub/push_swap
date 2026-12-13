@@ -6,36 +6,30 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:32:36 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/12 15:32:43 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:18:47 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	position(t_node *stack, int nbr)
-{
-	t_node	*count;
-	int		i;
-
-	count = stack;
-	i = 0;
-	while (count->next != NULL)
-	{
-		if (nbr >= count->value)
-			i++;
-		count = count->next;
-	}
-	return (i);
-}
-
 void	indexing(t_node *stack)
 {
-	t_node	*count;
+	t_node	*temp;
+	t_node	*temp_1;
+	int		i;
 
-	count = stack;
-	while (count != NULL)
+	temp_1 = stack;
+	while (stack)
 	{
-		count->index = position(stack, count->value);
-		count = count->next;
+		temp = temp_1;
+		i = 0;
+		while (temp)
+		{
+			if (stack->value > temp->value)
+				i++;
+			temp = temp->next;
+		}
+		stack->index = i;
+		stack = stack->next;
 	}
 }

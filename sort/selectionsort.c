@@ -13,27 +13,28 @@
 #include "push_swap.h"
 /*sa sb ss pa pb ra rb rr rra rrb rrr*/
 
-void	sortingdone(t_node **stack_a, t_node **stack_b, int min_pos, int pos)
+void	sortingdone(t_node **stack_a, t_node **stack_b, int min_pos, int pos,
+		t_bench *bench)
 {
 	if (min_pos == 0)
-		pb(stack_a, stack_b);
+		pb(stack_a, stack_b, bench);
 	else if (min_pos < pos / 2)
 	{
 		while (min_pos != 0)
 		{
-			ra(stack_a);
+			ra(stack_a, bench);
 			min_pos--;
 		}
-		pb(stack_a, stack_b);
+		pb(stack_a, stack_b, bench);
 	}
 	else
 	{
 		while (min_pos < pos)
 		{
-			rra(stack_a);
+			rra(stack_a, bench);
 			min_pos++;
 		}
-		pb(stack_a, stack_b);
+		pb(stack_a, stack_b, bench);
 	}
 }
 
@@ -44,7 +45,7 @@ void	initialitaion(int *pos, int *min_pos, int *min, t_node *temp)
 	*min = temp->value;
 }
 
-void	simplesort(t_node **stack_a, t_node **stack_b)
+void	simplesort(t_node **stack_a, t_node **stack_b, t_bench *bench)
 {
 	t_node	*temp;
 	int		pos;
@@ -67,8 +68,8 @@ void	simplesort(t_node **stack_a, t_node **stack_b)
 			pos++;
 			temp = temp->next;
 		}
-		sortingdone(stack_a, stack_b, min_pos, pos);
+		sortingdone(stack_a, stack_b, min_pos, pos, bench);
 	}
 	while (*stack_b)
-		pa(stack_b, stack_a);
+		pa(stack_b, stack_a, bench);
 }

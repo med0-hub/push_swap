@@ -39,7 +39,7 @@ int	find_pos(t_node *lst, int value)
 	return (i);
 }
 
-void	mov_max_index_to_top(t_node **b, int max, int size)
+void	mov_max_index_to_top(t_node **b, int max, int size, t_bench *bench)
 {
 	int	max_pos;
 
@@ -47,11 +47,11 @@ void	mov_max_index_to_top(t_node **b, int max, int size)
 	if (max_pos > size / 2)
 	{
 		while ((*b)->index != max)
-			rrb(b);
+			rrb(b, bench);
 	}
 	else
 	{
 		while ((*b)->index != max)
-			rb(b);
+			rb(b, bench);
 	}
 }

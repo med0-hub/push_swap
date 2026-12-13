@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   swap.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/28 18:29:06 by username         #+#    #+#              */
-/*   Updated: 2026/12/10 20:35:41 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   swap.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 18:29:06 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 10:26:59 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,20 +27,23 @@ int	swap(t_node **node)
 	return (1);
 }
 
-void	sa(t_node **a)
+void	sa(t_node **a, t_bench *bench)
 {
 	if (swap(a))
 		write(1, "sa\n", 3);
+	bench->sa++;
 }
 
-void	sb(t_node **b)
+void	sb(t_node **b, t_bench *bench)
 {
 	if (swap(b))
 		write(1, "sb\n", 3);
+	bench->sb++;
 }
 
-void	ss(t_node **a, t_node **b)
+void	ss(t_node **a, t_node **b, t_bench *bench)
 {
 	if (swap(a) || swap(b))
 		write(1, "ss\n", 3);
+	bench->ss++;
 }
