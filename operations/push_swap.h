@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/10 20:35:26 by username         #+#    #+#              */
-/*   Updated: 2026/12/12 18:57:41 by username        ###   ########.fr        */
+/*   Updated: 2026/12/13 16:44:59 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,21 @@ typedef struct s_node
 	int				index;
 	struct s_node	*next;
 }	t_node;
+
+typedef struct s_bench
+{
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+}	t_bench;
 
 t_node	*lstnew(int value);
 void	pa(t_node **b, t_node **a);
