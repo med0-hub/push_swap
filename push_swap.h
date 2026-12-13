@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:41:10 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 16:49:10 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:19:16 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,13 +89,12 @@ void	stack_add_back(t_node **stack, t_node *new);
 int		stack_size(t_node *node);
 void	stack_clear(t_node **node);
 
-void	sort(t_data *data);
+void	sort(t_data *data, double dis);
 
 int		max_bits(t_node *stack);
 void	complex(t_node **stack_a, t_node *stack_b, t_bench *bench);
-int		select_algo(double desorder);
 double	disorder(t_node *stack_a);
-void	adaptive(t_node *stack_a, t_node *stack_b, t_bench *bench, double dis);
+void	adaptive(t_node **stack_a, t_node **stack_b, t_bench *bench, double dis);
 
 void	sortmedium(t_node **stack_a, t_node **stack_b, t_bench *bench);
 void	simplesort(t_node **stack_a, t_node **stack_b, t_bench *bench);
@@ -110,6 +109,7 @@ int		find_pos(t_node *lst, int value);
 
 void	print_disorder(double nbr);
 void	print_strategy(t_config	*config, double desorder);
+void	print_bench(t_data *data, double disorder);
 
 int		ft_printf(const char *format, ...);
 int		ft_putchar(char c);

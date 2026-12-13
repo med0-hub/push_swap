@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 14:23:05 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 17:09:55 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:24:45 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int total_ops(t_bench *bench)
 	return (total);
 }
 
-void	print_bench(t_bench *bench)
+void	print_ops(t_bench *bench)
 {
 	ft_printf("[bench] ");
 	ft_printf("sa :  %d  ", bench->sa);
@@ -31,6 +31,7 @@ void	print_bench(t_bench *bench)
 	ft_printf("ss :  %d  ", bench->ss);
 	ft_printf("pa :  %d  ", bench->pa);
 	ft_printf("pb :  %d\n", bench->pb);
+	ft_printf("[bench] ");
 	ft_printf("ra :  %d  ", bench->ra);
 	ft_printf("rb :  %d  ", bench->rb);
 	ft_printf("rr :  %d  ", bench->rr);
@@ -43,6 +44,6 @@ void	print_bench(t_data *data, double disorder)
 {
 	print_disorder(disorder);
 	print_strategy(&data->config, disorder);
-	ft_printf("[bench] total_ops:  ", total_ops(&data->bench));
-	print_bench(&data->bench);
+	ft_printf("[bench] total_ops:  %d\n", total_ops(&data->bench));
+	print_ops(&data->bench);
 }

@@ -6,11 +6,21 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:25:19 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 16:51:13 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:19:04 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	select_algo(double desorder)
+{
+	if (desorder < 0.2)
+		return (1);
+	else if (desorder >= 0.2 && desorder < 0.5)
+		return (2);
+	else
+		return (3);
+}
 
 void	print_adaptive(double disorder)
 {

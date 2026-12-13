@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 17:09:33 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:44:02 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,24 +30,11 @@
 // 	printf(" -> NULL\n");
 // }
 
-static void	print_bench(t_bench *bench)
-{
-	printf("sa : %d\n", bench->sa);
-	printf("sb : %d\n", bench->sb);
-	printf("ss : %d\n", bench->ss);
-	printf("pa : %d\n", bench->pa);
-	printf("pb : %d\n", bench->pb);
-	printf("ra : %d\n", bench->ra);
-	printf("rb : %d\n", bench->rb);
-	printf("rr : %d\n", bench->rr);
-	printf("rra : %d\n", bench->rra);
-	printf("rrb : %d\n", bench->rrb);
-	printf("rrr : %d\n", bench->rrr);
-}
 
 int	main(int argc, char **argv)
 {
 	t_data	data = {0};
+	double	dis;
 
 	if (argc < 2)
 	{
@@ -61,6 +48,9 @@ int	main(int argc, char **argv)
 		stack_clear(&data.b);
 		return (1);
 	}
+	dis = disorder(data.a);
 	sort(&data, dis);
+	if (data.config.bench == 1)
+	print_bench(&data, dis);
 	return (0);
 }

@@ -6,7 +6,7 @@
 #    By: mbelarab <mbelarab>                        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 11:29:53 by mbelarab          #+#    #+#              #
-#    Updated: 2026/12/13 15:23:40 by mbelarab         ###   ########.fr        #
+#    Updated: 2026/12/13 18:15:30 by mbelarab         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -34,7 +34,8 @@ SRCS	= main.c \
 		  sort/chunksort.c \
 		  sort/chunks_utils.c \
 		  sort/complex.c \
-		  sort/desorder.c \
+		  sort/disorder.c \
+		  sort/adaptive.c \
 		  sort/sort.c \
 		  utils/ft_atoi_safe.c \
 		  utils/ft_split.c \
@@ -50,7 +51,10 @@ SRCS	= main.c \
  		  ft_printf/ft_putchar.c \
  		  ft_printf/ft_putnbr.c \
 		  ft_printf/ft_putstr.c \
- 		  ft_printf/ft_printf.c
+ 		  ft_printf/ft_printf.c \
+		  benchmark/print_strategy.c \
+		  benchmark/print_disorder.c \
+		  benchmark/print_bench.c
 
 OBJS		= $(SRCS:.c=.o)
 

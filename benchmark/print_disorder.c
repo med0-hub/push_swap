@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_desorder.c                                   :+:      :+:    :+:   */
+/*   print_disorder.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:24:02 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 16:44:25 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:43:40 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,12 @@ void	print_disorder(double nbr)
 {
 	double	rest_of_nbr;
 
+	if (nbr == 0)
+	{
+		ft_printf("[bench] disorder:  0.00%%\n");
+		return ;
+	}
+	nbr = nbr * 100;
 	ft_printf("[bench] disorder:  %d", (int)nbr);
 	ft_printf(".");
 	rest_of_nbr = nbr - (int)nbr;
