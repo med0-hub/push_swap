@@ -1,8 +1,20 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   fill_data.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/15 22:18:14 by username         #+#    #+#              */
+/*   Updated: 2026/12/15 22:48:10 by username        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
 
-int	fill_data(t_node **stack, char *str)
+#include "push_swap_bonus.h"
+
+int	fill_data(t_stack **stack, char *str)
 {
-	t_node	*node;
+	t_stack	*node;
 	int		error;
 	int		nbr;
 

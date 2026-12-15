@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/10 20:35:26 by username         #+#    #+#              */
-/*   Updated: 2026/12/13 16:44:59 by username        ###   ########.fr        */
+/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ typedef struct s_node
 	int				value;
 	int				index;
 	struct s_node	*next;
-}	t_node;
+}	t_stack;
 
 typedef struct s_bench
 {
@@ -58,29 +58,29 @@ typedef struct s_bench
 	int	rrr;
 }	t_bench;
 
-t_node	*lstnew(int value);
-void	pa(t_node **b, t_node **a);
-void	pb(t_node **a, t_node **b);
-void	rra(t_node **a);
-void	rrb(t_node **b);
-void	rrr(t_node **a, t_node **b);
-void	ra(t_node **a);
-void	rb(t_node **b);
-void	rr(t_node **a, t_node **b);
-void	sa(t_node **a);
-void	sb(t_node **b);
-void	ss(t_node **a, t_node **b);
-void	set_index(t_node *stack);
-void	sortmedium(t_node **stack_a, t_node **stack_b);
-void	simplesort(t_node **stack_a, t_node **stack_b);
-int		roverserotate(t_node **node);
-int		rotate(t_node **node);
-int		swap(t_node **node);
-int		is_sorted(t_node **stack_a);
+t_stack	*lstnew(int value);
+void	pa(t_stack **b, t_stack **a);
+void	pb(t_stack **a, t_stack **b);
+void	rra(t_stack **a);
+void	rrb(t_stack **b);
+void	rrr(t_stack **a, t_stack **b);
+void	ra(t_stack **a);
+void	rb(t_stack **b);
+void	rr(t_stack **a, t_stack **b);
+void	sa(t_stack **a);
+void	sb(t_stack **b);
+void	ss(t_stack **a, t_stack **b);
+void	set_index(t_stack *stack);
+void	sortmedium(t_stack **stack_a, t_stack **stack_b);
+void	simplesort(t_stack **stack_a, t_stack **stack_b);
+int		roverserotate(t_stack **node);
+int		rotate(t_stack **node);
+int		swap(t_stack **node);
+int		is_sorted(t_stack **stack_a);
 int		sqrt_ceil(int n);
-int		stack_size(t_node *stack);
-void	mov_max_index_to_top(t_node **b, int max, int size);
-int		find_pos(t_node *lst, int value);
-void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk);
-double	disorder(t_node *stack_a);
+int		stack_size(t_stack *stack);
+void	mov_max_index_to_top(t_stack **b, int max, int size);
+int		find_pos(t_stack *lst, int value);
+void	push_a_to_b(t_stack **stack_a, t_stack **stack_b, int chunk);
+double	disorder(t_stack *stack_a);
 #endif

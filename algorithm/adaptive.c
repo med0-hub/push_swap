@@ -6,13 +6,13 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/13 16:45:06 by username         #+#    #+#              */
-/*   Updated: 2026/12/13 16:45:06 by username        ###   ########.fr        */
+/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	adaptive(t_node *stack_a, t_node *stack_b, t_bench *bench, double dis)
+void	adaptive(t_stack *stack_a, t_stack *stack_b, t_bench *bench, double dis)
 {
 	if (dis < 0.2)
 		simplesort(&stack_a, &stack_b, t_bench * bench);

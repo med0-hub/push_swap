@@ -6,16 +6,16 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 18:29:06 by username         #+#    #+#              */
-/*   Updated: 2026/12/10 20:35:41 by username        ###   ########.fr        */
+/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	swap(t_node **node)
+int	swap(t_stack **node)
 {
-	t_node	*first;
-	t_node	*second;
+	t_stack	*first;
+	t_stack	*second;
 
 	if (!node || !*node || !(*node)->next)
 		return (0);
@@ -27,19 +27,19 @@ int	swap(t_node **node)
 	return (1);
 }
 
-void	sa(t_node **a)
+void	sa(t_stack **a)
 {
 	if (swap(a))
 		write(1, "sa\n", 3);
 }
 
-void	sb(t_node **b)
+void	sb(t_stack **b)
 {
 	if (swap(b))
 		write(1, "sb\n", 3);
 }
 
-void	ss(t_node **a, t_node **b)
+void	ss(t_stack **a, t_stack **b)
 {
 	if (swap(a) || swap(b))
 		write(1, "ss\n", 3);

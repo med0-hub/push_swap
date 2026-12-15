@@ -6,16 +6,16 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 18:23:34 by username         #+#    #+#              */
-/*   Updated: 2026/12/10 20:35:32 by username        ###   ########.fr        */
+/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	roverserotate(t_node **node)
+int	roverserotate(t_stack **node)
 {
-	t_node	*temp;
-	t_node	*cat;
+	t_stack	*temp;
+	t_stack	*cat;
 
 	if (!node || !*node || !(*node)->next)
 		return (0);
@@ -31,19 +31,19 @@ int	roverserotate(t_node **node)
 	return (1);
 }
 
-void	rra(t_node **a)
+void	rra(t_stack **a)
 {
 	if (roverserotate(a))
 		write(1, "rra\n", 4);
 }
 
-void	rrb(t_node **b)
+void	rrb(t_stack **b)
 {
 	if (roverserotate(b))
 		write(1, "rrb\n", 4);
 }
 
-void	rrr(t_node **a, t_node **b)
+void	rrr(t_stack **a, t_stack **b)
 {
 	if (roverserotate(a) || roverserotate(b))
 		write(1, "rrr\n", 4);

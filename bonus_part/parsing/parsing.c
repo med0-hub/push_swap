@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   parsing.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/15 22:18:37 by username         #+#    #+#              */
+/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-int	parse_nembers(char **str, int size, t_node **stack)
+int	parse_nembers(char **str, int size, t_stack **stack)
 {
 	char	*ptr_join;
 	char	**ptr_split;
@@ -25,11 +37,11 @@ int	parse_nembers(char **str, int size, t_node **stack)
 		free(ptr_split[i]);
 		i++;
 	}
-    free(ptr_split);
+	free(ptr_split);
 	return (0);
 }
 
-int	parsing(char **str, int size, t_node **stack_a)
+int	parsing(char **str, int size, t_stack **stack_a)
 {
 	if (parse_nembers(str, size, stack_a) == -1)
 		return (-1);

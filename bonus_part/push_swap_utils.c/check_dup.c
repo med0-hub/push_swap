@@ -1,8 +1,20 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   check_dup.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/15 22:21:45 by username         #+#    #+#              */
+/*   Updated: 2026/12/15 22:25:25 by username        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
 
-int	check_dup(int nbr, t_node *node)
+#include "push_swap_bonus.h"
+
+int	check_dup(int nbr, t_stack *node)
 {
-	t_node	*count;
+	t_stack	*count;
 
 	if (!node)
 		return (0);

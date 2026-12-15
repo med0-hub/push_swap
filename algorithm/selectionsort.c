@@ -6,14 +6,14 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/01 20:20:05 by username         #+#    #+#              */
-/*   Updated: 2026/12/11 22:38:15 by username        ###   ########.fr        */
+/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations/push_swap.h"
 /*sa sb ss pa pb ra rb rr rra rrb rrr*/
 
-void	sortingdone(t_node **stack_a, t_node **stack_b, int min_pos, int pos)
+void	sortingdone(t_stack **stack_a, t_stack **stack_b, int min_pos, int pos)
 {
 	if (min_pos == 0)
 		pb(stack_a, stack_b);
@@ -37,16 +37,16 @@ void	sortingdone(t_node **stack_a, t_node **stack_b, int min_pos, int pos)
 	}
 }
 
-void	initialitaion(int *pos, int *min_pos, int *min, t_node *temp)
+void	initialitaion(int *pos, int *min_pos, int *min, t_stack *temp)
 {
 	*pos = 0;
 	*min_pos = 0;
 	*min = temp->value;
 }
 
-void	simplesort(t_node **stack_a, t_node **stack_b)
+void	simplesort(t_stack **stack_a, t_stack **stack_b)
 {
-	t_node	*temp;
+	t_stack	*temp;
 	int		pos;
 	int		min_pos;
 	int		min;

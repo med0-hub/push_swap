@@ -6,15 +6,15 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/12 18:57:13 by username         #+#    #+#              */
-/*   Updated: 2026/12/13 12:22:47 by username        ###   ########.fr        */
+/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations/push_swap.h"
 
-double	disorder(t_node *stack_a)
+double	disorder(t_stack *stack_a)
 {
-	t_node	*temp;
+	t_stack	*temp;
 	double	mistakes;
 	double	total_pairs;
 

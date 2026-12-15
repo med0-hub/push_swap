@@ -6,13 +6,13 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/06 23:19:28 by username         #+#    #+#              */
-/*   Updated: 2026/12/13 16:44:53 by username        ###   ########.fr        */
+/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations/push_swap.h"
 
-void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk)
+void	push_a_to_b(t_stack **stack_a, t_stack **stack_b, int chunk)
 {
 	int	count;
 	int	high;
@@ -36,7 +36,7 @@ void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk)
 	}
 }
 
-void	sortmedium(t_node **stack_a, t_node **stack_b)
+void	sortmedium(t_stack **stack_a, t_stack **stack_b)
 {
 	int	size;
 	int	max_b;

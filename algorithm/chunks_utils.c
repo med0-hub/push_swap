@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/10 20:41:45 by username         #+#    #+#              */
-/*   Updated: 2026/12/13 18:49:46 by username        ###   ########.fr        */
+/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	sqrt_ceil(int n)
 	return (i);
 }
 
-int	stack_size(t_node *stack)
+int	stack_size(t_stack *stack)
 {
 	int	size;
 
@@ -39,7 +39,7 @@ int	stack_size(t_node *stack)
 	return (size);
 }
 
-int	find_pos(t_node *lst, int value)
+int	find_pos(t_stack *lst, int value)
 {
 	int	i;
 
@@ -52,7 +52,7 @@ int	find_pos(t_node *lst, int value)
 	return (i);
 }
 
-void	mov_max_index_to_top(t_node **b, int max, int size)
+void	mov_max_index_to_top(t_stack **b, int max, int size)
 {
 	int	max_pos;
 
