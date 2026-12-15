@@ -25,25 +25,25 @@ int total_ops(t_bench *bench)
 
 void	print_ops(t_bench *bench)
 {
-	ft_printf("[bench] ");
-	ft_printf("sa :  %d  ", bench->sa);
-	ft_printf("sb :  %d  ", bench->sb);
-	ft_printf("ss :  %d  ", bench->ss);
-	ft_printf("pa :  %d  ", bench->pa);
-	ft_printf("pb :  %d\n", bench->pb);
-	ft_printf("[bench] ");
-	ft_printf("ra :  %d  ", bench->ra);
-	ft_printf("rb :  %d  ", bench->rb);
-	ft_printf("rr :  %d  ", bench->rr);
-	ft_printf("rra :  %d  ", bench->rra);
-	ft_printf("rrb :  %d  ", bench->rrb);
-	ft_printf("rrr :  %d\n", bench->rrr);
+	ft_printferr("[bench] ");
+	ft_printferr("sa :  %d  ", bench->sa);
+	ft_printferr("sb :  %d  ", bench->sb);
+	ft_printferr("ss :  %d  ", bench->ss);
+	ft_printferr("pa :  %d  ", bench->pa);
+	ft_printferr("pb :  %d\n", bench->pb);
+	ft_printferr("[bench] ");
+	ft_printferr("ra :  %d  ", bench->ra);
+	ft_printferr("rb :  %d  ", bench->rb);
+	ft_printferr("rr :  %d  ", bench->rr);
+	ft_printferr("rra :  %d  ", bench->rra);
+	ft_printferr("rrb :  %d  ", bench->rrb);
+	ft_printferr("rrr :  %d\n", bench->rrr);
 }
 
 void	print_bench(t_data *data, double disorder)
 {
 	print_disorder(disorder);
 	print_strategy(&data->config, disorder);
-	ft_printf("[bench] total_ops:  %d\n", total_ops(&data->bench));
+	ft_printferr("[bench] total_ops:  %d\n", total_ops(&data->bench));
 	print_ops(&data->bench);
 }

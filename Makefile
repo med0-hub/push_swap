@@ -52,6 +52,9 @@ SRCS	= main.c \
  		  ft_printf/ft_putnbr.c \
 		  ft_printf/ft_putstr.c \
  		  ft_printf/ft_printf.c \
+		  ft_printf/ft_printf_process.c \
+		  ft_printf/ft_printf_conversion.c \
+		  ft_printf/ft_printf_output.c \
 		  benchmark/print_strategy.c \
 		  benchmark/print_disorder.c \
 		  benchmark/print_bench.c

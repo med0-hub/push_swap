@@ -2,7 +2,7 @@
 
 ARG=$(shuf -i 0-9999 -n 500 | tr '\n' ' ')
 
-./push_swap --medium --bench $ARG
+./push_swap --bench $ARG
 
 # echo "First operations:"
 # head -n 10 ops.txt

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_nembers.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:50:50 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/06 13:50:58 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:00:51 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,5 +37,6 @@ int	parse_nembers(char **str, int size, t_node **stack)
 		free(ptr_split[i]);
 		i++;
 	}
+	free(ptr_split);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:41:10 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 18:19:16 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:46:15 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,17 +36,17 @@ typedef struct s_node
 
 typedef struct s_bench
 {
-	int sa;
-	int sb;
-	int ss;
-	int pa;
-	int pb;
-	int ra;
-	int rb;
-	int rr;
-	int rra;
-	int rrb;
-	int rrr;
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
 }	t_bench;
 
 typedef struct s_data
@@ -104,7 +104,7 @@ int		swap(t_node **node);
 int		is_sorted(t_node **stack_a);
 int		sqrt_ceil(int n);
 int		stack_size(t_node *stack);
-void	mov_max_index_to_top(t_node **b, int max, int size, t_bench *bench);
+void	mov_max_index_to_top(t_node **b, int max, t_bench *bench);
 int		find_pos(t_node *lst, int value);
 
 void	print_disorder(double nbr);
@@ -112,6 +112,7 @@ void	print_strategy(t_config	*config, double desorder);
 void	print_bench(t_data *data, double disorder);
 
 int		ft_printf(const char *format, ...);
+int		ft_printferr(const char *format, ...);
 int		ft_putchar(char c);
 int		ft_putnbr(int n);
 int		ft_putstr(char *str);

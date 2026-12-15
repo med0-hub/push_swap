@@ -26,25 +26,25 @@ void	print_adaptive(double disorder)
 {
 	int	select;
 
-	ft_printf("Adaptive / ");
+	ft_printferr("Adaptive / ");
 	select = select_algo(disorder);
 	if (select == 1)
-		ft_printf("O(n^2)\n");
+		ft_printferr("O(n^2)\n");
 	else if (select == 2)
-		ft_printf("O(n√n)\n");
+		ft_printferr("O(n√n)\n");
 	else
-		ft_printf("O(n log n)\n");
+		ft_printferr("O(n log n)\n");
 }
 
 void	print_strategy(t_config	*config, double disorder)
 {
-	ft_printf("[bench] strategy:  ");
+	ft_printferr("[bench] strategy:  ");
 	if (config->strategy == 0)
 		print_adaptive(disorder);
 	else if (config->strategy == 1)
-		ft_printf("Simple / O(n^2)\n");
+		ft_printferr("Simple / O(n^2)\n");
 	else if (config->strategy == 2)
-		ft_printf("Medium / O(n√n)\n");
+		ft_printferr("Medium / O(n√n)\n");
 	else if (config->strategy == 3)
-		ft_printf("Complex / O(n log n)\n");
+		ft_printferr("Complex / O(n log n)\n");
 }

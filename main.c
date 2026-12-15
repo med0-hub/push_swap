@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 18:44:02 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/15 09:53:30 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,11 @@
 // 	printf(" -> NULL\n");
 // }
 
-
 int	main(int argc, char **argv)
 {
-	t_data	data = {0};
+	t_data	data;
 	double	dis;
+
 
 	if (argc < 2)
 	{
@@ -51,6 +51,6 @@ int	main(int argc, char **argv)
 	dis = disorder(data.a);
 	sort(&data, dis);
 	if (data.config.bench == 1)
-	print_bench(&data, dis);
+		print_bench(&data, dis);
 	return (0);
 }

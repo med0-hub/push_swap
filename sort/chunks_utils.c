@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 20:41:45 by username          #+#    #+#             */
-/*   Updated: 2026/12/12 15:15:37 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 20:10:03 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,12 @@ int	find_pos(t_node *lst, int value)
 	return (i);
 }
 
-void	mov_max_index_to_top(t_node **b, int max, int size, t_bench *bench)
+void	mov_max_index_to_top(t_node **b, int max,t_bench *bench)
 {
 	int	max_pos;
+	int size;
 
+	size = stack_size(*b);
 	max_pos = find_pos(*b, max);
 	if (max_pos > size / 2)
 	{

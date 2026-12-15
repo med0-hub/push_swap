@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 23:19:28 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 11:20:26 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/13 20:14:27 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void	sortmedium(t_node **stack_a, t_node **stack_b, t_bench *bench)
 	push_a_to_b(stack_a, stack_b, chunk, bench);
 	while (*stack_b)
 	{
-		mov_max_index_to_top(stack_b, max_b, size, bench);
+		mov_max_index_to_top(stack_b, max_b, bench);
 		max_b--;
 		pa(stack_b, stack_a, bench);
 	}

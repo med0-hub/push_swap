@@ -18,13 +18,13 @@ void	print_disorder(double nbr)
 
 	if (nbr == 0)
 	{
-		ft_printf("[bench] disorder:  0.00%%\n");
+		ft_printferr("[bench] disorder:  0.00%%\n");
 		return ;
 	}
 	nbr = nbr * 100;
-	ft_printf("[bench] disorder:  %d", (int)nbr);
-	ft_printf(".");
+	ft_printferr("[bench] disorder:  %d", (int)nbr);
+	ft_printferr(".");
 	rest_of_nbr = nbr - (int)nbr;
 	rest_of_nbr = rest_of_nbr * 100;
-	ft_printf("%d%%\n", (int)rest_of_nbr);
+	ft_printferr("%d%%\n", (int)rest_of_nbr);
 }
