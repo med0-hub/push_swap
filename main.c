@@ -31,4 +31,5 @@ int	main(void)
 		printf("%d", a->value);
 		a = a->next;
 	}
+
 }

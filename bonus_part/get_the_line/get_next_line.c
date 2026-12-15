@@ -21,7 +21,7 @@ char	*read_buffeer(char *buffer, char *stash, int fd)
 	bytes = 1;
 	while (bytes > 0 && !ft_strchr(buffer, '\n'))
 	{
-		bytes = read(fd, buffer, BUFFER_SIZE);
+		bytes = read(fd, buffer,500);
 		if (bytes < 0)
 		{
 			free(stash);
@@ -70,8 +70,6 @@ char	*get_next_line(int fd)
 	char		*buffer;
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
 	if (!stash)
 	{
 		stash = malloc(1);
@@ -81,7 +79,7 @@ char	*get_next_line(int fd)
 	}
 	if (!ft_strchr(stash, '\n'))
 	{
-		buffer = malloc((size_t)BUFFER_SIZE + 1);
+		buffer = malloc(500);
 		if (!buffer)
 			return (NULL);
 		stash = read_buffeer(buffer, stash, fd);
