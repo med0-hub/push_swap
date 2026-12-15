@@ -13,7 +13,7 @@
 #include "push_swap.h"
 #include <stdlib.h>
 
-void	ft_strcat(char *dest, char *src)
+static void	ft_strcat(char *dest, char *src)
 {
 	int	i;
 	int	j;
@@ -31,7 +31,7 @@ void	ft_strcat(char *dest, char *src)
 	dest[i] = '\0';
 }
 
-int	ft_strslen(int size, char **strs)
+static int	ft_strslen(int size, char **strs)
 {
 	int	len;
 	int	i;
@@ -46,7 +46,7 @@ int	ft_strslen(int size, char **strs)
 	return (len);
 }
 
-void	ft_fill_str(char *new_str, int size, char **strs, char *sep)
+static void	ft_fill_str(char *new_str, int size, char **strs, char *sep)
 {
 	int	i;
 

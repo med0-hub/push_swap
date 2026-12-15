@@ -26,34 +26,34 @@ int	sqrt_ceil(int n)
 	return (i);
 }
 
-int	find_pos(t_node *lst, int value)
+int	find_pos(t_stack *stack, int value)
 {
 	int	i;
 
 	i = 0;
-	while (lst && lst->index != value)
+	while (stack && stack->index != value)
 	{
-		lst = lst->next;
+		stack = stack->next;
 		i++;
 	}
 	return (i);
 }
 
-void	mov_max_index_to_top(t_node **b, int max,t_bench *bench)
+void	mov_max_index_to_top(t_data *data, int max)
 {
 	int	max_pos;
-	int size;
+	int	size;
 
-	size = stack_size(*b);
-	max_pos = find_pos(*b, max);
+	size = stack_size(data->b);
+	max_pos = find_pos(data->b, max);
 	if (max_pos > size / 2)
 	{
-		while ((*b)->index != max)
-			rrb(b, bench);
+		while (data->b->index != max)
+			rrb(data);
 	}
 	else
 	{
-		while ((*b)->index != max)
-			rb(b, bench);
+		while (data->b->index != max)
+			rb(data);
 	}
 }

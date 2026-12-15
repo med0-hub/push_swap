@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-t_node	*stack_last(t_node *stack)
+t_stack	*stack_last(t_stack *stack)
 {
-	t_node	*count;
+	t_stack	*count;
 
 	if (!stack)
 		return (NULL);

@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-double	disorder(t_node *stack_a)
+double	disorder(t_stack *stack_a)
 {
-	t_node	*temp;
+	t_stack	*temp;
 	double	mistakes;
 	double	total_pairs;
 

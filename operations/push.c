@@ -12,34 +12,34 @@
 
 #include "push_swap.h"
 
-void	pa(t_node **b, t_node **a, t_bench *bench)
+void	pa(t_data *data)
 {
-	t_node	*temp_a;
-	t_node	*temp_b;
+	t_stack	*temp_a;
+	t_stack	*temp_b;
 
-	if (!b || !*b)
+	if (!data->b)
 		return ;
-	temp_a = *b;
-	temp_b = (*b)->next;
-	temp_a->next = *a;
-	*a = temp_a;
-	*b = temp_b;
+	temp_a = data->b;
+	temp_b = data->b->next;
+	temp_a->next = data->a;
+	data->a = temp_a;
+	data->b = temp_b;
 	write(1, "pa\n", 3);
-	bench->pa++;
+	data->bench.pa++;
 }
 
-void	pb(t_node **a, t_node **b, t_bench *bench)
+void	pb(t_data *data)
 {
-	t_node	*temp_a;
-	t_node	*temp_b;
+	t_stack	*temp_a;
+	t_stack	*temp_b;
 
-	if (!a || !*a)
+	if (!data->a)
 		return ;
-	temp_b = *a;
-	temp_a = (*a)->next;
-	temp_b->next = *b;
-	*b = temp_b;
-	*a = temp_a;
+	temp_b = data->a;
+	temp_a = data->a->next;
+	temp_b->next = data->b;
+	data->b = temp_b;
+	data->a = temp_a;
 	write(1, "pb\n", 3);
-	bench->pb++;
+	data->bench.pb++;
 }

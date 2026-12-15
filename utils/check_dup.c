@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-int	check_dup(int nbr, t_node *node)
+int	check_dup(int nbr, t_stack *node)
 {
-	t_node	*count;
+	t_stack	*count;
 
 	if (!node)
 		return (0);

@@ -12,14 +12,15 @@
 
 #include "push_swap.h"
 
-t_node	*stack_new(int value)
+t_stack	*stack_new(int value)
 {
-	t_node	*node;
+	t_stack	*node;
 
-	node = malloc(sizeof(t_node));
+	node = malloc(sizeof(t_stack));
 	if (!node)
 		return (NULL);
 	node->value = value;
+	node->index = 0;
 	node->next = NULL;
 	return (node);
 }

@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-int	is_sorted(t_node **stack_a)
+int	is_sorted(t_stack **stack_a)
 {
-	t_node	*temp;
+	t_stack	*temp;
 	int		a;
 
 	temp = *stack_a;

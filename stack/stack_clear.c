@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-void	stack_clear(t_node **node)
+void	stack_clear(t_stack **node)
 {
-	t_node	*count;
+	t_stack	*count;
 
 	if (!node)
 		return ;

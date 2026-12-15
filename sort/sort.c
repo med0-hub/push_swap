@@ -12,14 +12,14 @@
 
 #include "push_swap.h"
 
-void	sort(t_data *data, double dis)
+void	sort(t_data *data, double disorder)
 {
 	if (data->config.strategy == 0)
-		adaptive(&data->a, &data->b, &data->bench, dis);
+		adaptive_sort(data, disorder);
 	else if (data->config.strategy == 1)
-		simplesort(&data->a, &data->b, &data->bench);
+		simple_sort(data);
 	else if (data->config.strategy == 2)
-		sortmedium(&data->a, &data->b, &data->bench);
+		medium_sort(data);
 	else if (data->config.strategy == 3)
-		complex(&data->a, data->b, &data->bench);
+		complex_sort(data);
 }

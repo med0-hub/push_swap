@@ -12,10 +12,10 @@
 
 #include "push_swap.h"
 
-void	indexing(t_node *stack)
+void	indexing(t_stack *stack)
 {
-	t_node	*temp;
-	t_node	*temp_1;
+	t_stack	*temp;
+	t_stack	*temp_1;
 	int		i;
 
 	temp_1 = stack;

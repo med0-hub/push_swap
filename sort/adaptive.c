@@ -12,12 +12,12 @@
 
 #include "push_swap.h"
 
-void	adaptive(t_node **stack_a, t_node **stack_b, t_bench *bench, double dis)
+void	adaptive_sort(t_data *data, double disorder)
 {
-	if (dis < 0.2)
-		simplesort(stack_a, stack_b, bench);
-	else if (dis >= 0.2 && dis < 0.5)
-		sortmedium(stack_a, stack_b, bench);
+	if (disorder < 0.2)
+		simple_sort(data);
+	else if (disorder >= 0.2 && disorder < 0.5)
+		medium_sort(data);
 	else
-		complex(stack_a, *stack_b, bench);
+		complex_sort(data);
 }

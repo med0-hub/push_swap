@@ -12,18 +12,18 @@
 
 #include "push_swap.h"
 
-int total_ops(t_bench *bench)
+static int	total_ops(t_bench *bench)
 {
 	int	total;
 
 	total = bench->sa + bench->sb + bench->ss
-    + bench->pa + bench->pb
-    + bench->ra + bench->rb + bench->rr
-    + bench->rra + bench->rrb + bench->rrr;
+		+ bench->pa + bench->pb
+		+ bench->ra + bench->rb + bench->rr
+		+ bench->rra + bench->rrb + bench->rrr;
 	return (total);
 }
 
-void	print_ops(t_bench *bench)
+static void	print_ops(t_bench *bench)
 {
 	ft_printferr("[bench] ");
 	ft_printferr("sa :  %d  ", bench->sa);

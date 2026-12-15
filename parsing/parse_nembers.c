@@ -12,7 +12,20 @@
 
 #include "push_swap.h"
 
-int	parse_nembers(char **str, int size, t_node **stack)
+static void	free_tokens(char **tokens)
+{
+	int	i;
+
+	i = 0;
+	while (tokens[i])
+	{
+		free(tokens[i]);
+		i++;
+	}
+	free(tokens);
+}
+
+int	parse_nembers(char **str, int size, t_stack **stack)
 {
 	char	*ptr_join;
 	char	**ptr_split;
@@ -22,21 +35,18 @@ int	parse_nembers(char **str, int size, t_node **stack)
 	if (!ptr_join)
 		return (-1);
 	ptr_split = ft_split(ptr_join, ' ');
+	free(ptr_join);
 	if (!ptr_split)
-	{
-		free(ptr_join);
 		return (-1);
-	}
 	i = 0;
-	while (i < size)
+	while (ptr_split[i])
 	{
 		if (is_valid(ptr_split[i]) == 1)
-			return (-1);
+			return (free_tokens(ptr_split), -1);
 		if (fill_data(stack, ptr_split[i]) == -1)
-			return (free(ptr_split[i]), -1);
-		free(ptr_split[i]);
+			return (free_tokens(ptr_split), -1);
 		i++;
 	}
-	free(ptr_split);
+	free_tokens(ptr_split);
 	return (0);
 }

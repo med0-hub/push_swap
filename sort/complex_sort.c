@@ -12,50 +12,50 @@
 
 #include "push_swap.h"
 
-void	push_to_a(t_node **stack_a, t_node **stack_b, t_bench *bench)
+static void	push_to_a(t_data *data)
 {
 	int	size_b;
 	int	i;
 
-	if (!*stack_b)
+	if (!data->b)
 		return ;
 	i = 0;
-	size_b = stack_size(*stack_b);
+	size_b = stack_size(data->b);
 	while (i < size_b)
 	{
-		pa(stack_b, stack_a, bench);
+		pa(data);
 		i++;
 	}
 }
 
-void	count_stack(t_node **stack_a, t_node **stack_b, int bit, t_bench *bench)
+static void	count_stack(t_data *data, int bit)
 {
 	int	size_a;
 	int	i;
 
-	size_a = stack_size(*stack_a);
+	size_a = stack_size(data->a);
 	i = 0;
 	while (i < size_a)
 	{
-		if ((((*stack_a)->index >> bit) & 1) == 1)
-			ra(stack_a, bench);
+		if (((data->a->index >> bit) & 1) == 1)
+			ra(data);
 		else
-			pb(stack_a, stack_b, bench);
+			pb(data);
 		i++;
 	}
-	push_to_a(stack_a, stack_b, bench);
+	push_to_a(data);
 }
 
-void	complex(t_node **stack_a, t_node *stack_b, t_bench *bench)
+void	complex_sort(t_data *data)
 {
 	int		bit;
 	int		maxb;
 
 	bit = 0;
-	maxb = max_bits(*stack_a);
+	maxb = max_bits(data->a);
 	while (bit < maxb)
 	{
-		count_stack(stack_a, &stack_b, bit, bench);
+		count_stack(data, bit);
 		bit++;
 	}
 }

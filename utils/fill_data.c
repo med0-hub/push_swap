@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-int	fill_data(t_node **stack, char *str)
+int	fill_data(t_stack **stack, char *str)
 {
-	t_node	*node;
+	t_stack	*node;
 	int		error;
 	int		nbr;
 

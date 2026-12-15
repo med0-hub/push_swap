@@ -12,23 +12,22 @@
 
 #include "push_swap.h"
 
-void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk,
-		t_bench *bench)
+static void	push_a_to_b(t_data *data, int chunk)
 {
 	int	count;
 	int	high;
 
 	count = 0;
 	high = chunk;
-	while (*stack_a)
+	while (data->a)
 	{
-		if ((*stack_a)->index < high)
+		if (data->a->index < high)
 		{
-			pb(stack_a, stack_b, bench);
+			pb(data);
 			count++;
 		}
 		else
-			ra(stack_a, bench);
+			ra(data);
 		if (count == chunk)
 		{
 			high += chunk;
@@ -37,24 +36,24 @@ void	push_a_to_b(t_node **stack_a, t_node **stack_b, int chunk,
 	}
 }
 
-void	sortmedium(t_node **stack_a, t_node **stack_b, t_bench *bench)
+void	medium_sort(t_data *data)
 {
 	int	size;
 	int	max_b;
 	int	chunk;
 
-	if (!stack_a || !*stack_a || !stack_b || !is_sorted(stack_a))
+	if (!data->a || !is_sorted(&data->a))
 		return ;
-	size = stack_size(*stack_a);
+	size = stack_size(data->a);
 	if (size <= 1)
 		return ;
 	chunk = sqrt_ceil(size);
 	max_b = size - 1;
-	push_a_to_b(stack_a, stack_b, chunk, bench);
-	while (*stack_b)
+	push_a_to_b(data, chunk);
+	while (data->b)
 	{
-		mov_max_index_to_top(stack_b, max_b, bench);
+		mov_max_index_to_top(data, max_b);
 		max_b--;
-		pa(stack_b, stack_a, bench);
+		pa(data);
 	}
 }

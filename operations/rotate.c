@@ -12,10 +12,10 @@
 
 #include "push_swap.h"
 
-int	rotate(t_node **node)
+static int	rotate_stack(t_stack **node)
 {
-	t_node	*start;
-	t_node	*end;
+	t_stack	*start;
+	t_stack	*end;
 
 	if (!node || !*node || !(*node)->next)
 		return (0);
@@ -29,23 +29,23 @@ int	rotate(t_node **node)
 	return (1);
 }
 
-void	ra(t_node **a, t_bench *bench)
+void	ra(t_data *data)
 {
-	if (rotate(a))
+	if (rotate_stack(&data->a))
 		write(1, "ra\n", 3);
-	bench->ra++;
+	data->bench.ra++;
 }
 
-void	rb(t_node **b, t_bench *bench)
+void	rb(t_data *data)
 {
-	if (rotate(b))
+	if (rotate_stack(&data->b))
 		write(1, "rb\n", 3);
-	bench->rb++;
+	data->bench.rb++;
 }
 
-void	rr(t_node **a, t_node **b, t_bench *bench)
+void	rr(t_data *data)
 {
-	if (rotate(a) || rotate(b))
+	if (rotate_stack(&data->a) || rotate_stack(&data->b))
 		write(1, "rr\n", 3);
-	bench->rr++;
+	data->bench.rr++;
 }

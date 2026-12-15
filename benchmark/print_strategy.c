@@ -12,17 +12,17 @@
 
 #include "push_swap.h"
 
-int	select_algo(double desorder)
+static int	select_algo(double disorder)
 {
-	if (desorder < 0.2)
+	if (disorder < 0.2)
 		return (1);
-	else if (desorder >= 0.2 && desorder < 0.5)
+	else if (disorder >= 0.2 && disorder < 0.5)
 		return (2);
 	else
 		return (3);
 }
 
-void	print_adaptive(double disorder)
+static void	print_adaptive(double disorder)
 {
 	int	select;
 
@@ -36,7 +36,7 @@ void	print_adaptive(double disorder)
 		ft_printferr("O(n log n)\n");
 }
 
-void	print_strategy(t_config	*config, double disorder)
+void	print_strategy(t_config *config, double disorder)
 {
 	ft_printferr("[bench] strategy:  ");
 	if (config->strategy == 0)

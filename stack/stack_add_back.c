@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	stack_add_back(t_node **stack, t_node *new)
+void	stack_add_back(t_stack **stack, t_stack *new)
 {
 	if (!stack || !new)
 		return ;

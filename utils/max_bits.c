@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	max_bits(t_node *stack)
+int	max_bits(t_stack *stack)
 {
 	int	size;
 	int	bits;

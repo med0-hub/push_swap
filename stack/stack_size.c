@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-int	stack_size(t_node *node)
+int	stack_size(t_stack *node)
 {
-	t_node	*count;
+	t_stack	*count;
 	int		c;
 
 	count = node;

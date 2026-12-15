@@ -12,10 +12,10 @@
 
 #include "push_swap.h"
 
-int	roverserotate(t_node **node)
+static int	reverse_rotate_stack(t_stack **node)
 {
-	t_node	*temp;
-	t_node	*cat;
+	t_stack	*temp;
+	t_stack	*cat;
 
 	if (!node || !*node || !(*node)->next)
 		return (0);
@@ -31,23 +31,23 @@ int	roverserotate(t_node **node)
 	return (1);
 }
 
-void	rra(t_node **a, t_bench *bench)
+void	rra(t_data *data)
 {
-	if (roverserotate(a))
+	if (reverse_rotate_stack(&data->a))
 		write(1, "rra\n", 4);
-	bench->rra++;
+	data->bench.rra++;
 }
 
-void	rrb(t_node **b, t_bench *bench)
+void	rrb(t_data *data)
 {
-	if (roverserotate(b))
+	if (reverse_rotate_stack(&data->b))
 		write(1, "rrb\n", 4);
-	bench->rrb++;
+	data->bench.rrb++;
 }
 
-void	rrr(t_node **a, t_node **b, t_bench *bench)
+void	rrr(t_data *data)
 {
-	if (roverserotate(a) || roverserotate(b))
+	if (reverse_rotate_stack(&data->a) || reverse_rotate_stack(&data->b))
 		write(1, "rrr\n", 4);
-	bench->rrr++;
+	data->bench.rrr++;
 }

@@ -12,30 +12,13 @@
 
 #include "push_swap.h"
 #include <stdio.h>
-#include <stdlib.h>
-
-// static void	print_stack(t_node *stack)
-// {
-// 	t_node	*current;
-// 	current = stack;
-// 	printf("Stack A (%d elements):\n", stack_size(stack));
-// 	while (current)
-// 	{
-// 		printf("%d-", current->value);
-// 		printf("%d", current->index);
-// 		if (current->next)
-// 			printf(" -> ");
-// 		current = current->next;
-// 	}
-// 	printf(" -> NULL\n");
-// }
 
 int	main(int argc, char **argv)
 {
 	t_data	data;
 	double	dis;
 
-
+	data = (t_data){0};
 	if (argc < 2)
 	{
 		printf("Usage: ./push_swap [flags] numbers\n");
@@ -52,5 +35,7 @@ int	main(int argc, char **argv)
 	sort(&data, dis);
 	if (data.config.bench == 1)
 		print_bench(&data, dis);
+	stack_clear(&data.a);
+	stack_clear(&data.b);
 	return (0);
 }

@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	init_nbrs(int *i, int *sign, long *res)
+static void	init_nbrs(int *i, int *sign, long *res)
 {
 	*i = 0;
 	*sign = 1;

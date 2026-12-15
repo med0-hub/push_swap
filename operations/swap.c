@@ -12,10 +12,10 @@
 
 #include "push_swap.h"
 
-int	swap(t_node **node)
+static int	swap_stack(t_stack **node)
 {
-	t_node	*first;
-	t_node	*second;
+	t_stack	*first;
+	t_stack	*second;
 
 	if (!node || !*node || !(*node)->next)
 		return (0);
@@ -27,23 +27,23 @@ int	swap(t_node **node)
 	return (1);
 }
 
-void	sa(t_node **a, t_bench *bench)
+void	sa(t_data *data)
 {
-	if (swap(a))
+	if (swap_stack(&data->a))
 		write(1, "sa\n", 3);
-	bench->sa++;
+	data->bench.sa++;
 }
 
-void	sb(t_node **b, t_bench *bench)
+void	sb(t_data *data)
 {
-	if (swap(b))
+	if (swap_stack(&data->b))
 		write(1, "sb\n", 3);
-	bench->sb++;
+	data->bench.sb++;
 }
 
-void	ss(t_node **a, t_node **b, t_bench *bench)
+void	ss(t_data *data)
 {
-	if (swap(a) || swap(b))
+	if (swap_stack(&data->a) || swap_stack(&data->b))
 		write(1, "ss\n", 3);
-	bench->ss++;
+	data->bench.ss++;
 }

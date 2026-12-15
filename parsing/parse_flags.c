@@ -12,15 +12,15 @@
 
 #include "push_swap.h"
 
-void	init_strategy(t_config *config)
+static void	init_strategy(t_config *config)
 {
-	(config)->if_strategy = false;
-	(config)->if_bench = false;
-	(config)->strategy = 0;
-	(config)->bench = 0;
+	config->if_strategy = false;
+	config->if_bench = false;
+	config->strategy = 0;
+	config->bench = 0;
 }
 
-int	ft_strcmp(const char *s1, const char *s2)
+static int	ft_strcmp(const char *s1, const char *s2)
 {
 	size_t	i;
 
@@ -30,7 +30,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
-int	get_strategy(char *str)
+static int	get_strategy(char *str)
 {
 	if (ft_strcmp("--adaptive", str) == 0)
 		return (0);

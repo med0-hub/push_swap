@@ -6,18 +6,17 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:41:10 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/14 14:46:15 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/15 10:45:00 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSH_SWAP
-# define PUSH_SWAP
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
-# include <stdlib.h>
-# include <stdio.h>
 # include <stdbool.h>
+# include <stdio.h>
+# include <stdlib.h>
 # include <unistd.h>
-# include <stdarg.h>
 
 typedef struct s_config
 {
@@ -27,12 +26,12 @@ typedef struct s_config
 	int		bench;
 }	t_config;
 
-typedef struct s_node
+typedef struct s_stack
 {
 	int				value;
 	int				index;
-	struct s_node	*next;
-}	t_node;
+	struct s_stack	*next;
+}	t_stack;
 
 typedef struct s_bench
 {
@@ -51,70 +50,92 @@ typedef struct s_bench
 
 typedef struct s_data
 {
-	t_node		*a;
-	t_node		*b;
+	t_stack		*a;
+	t_stack		*b;
 	t_config	config;
 	t_bench		bench;
 }	t_data;
 
-void	pa(t_node **b, t_node **a, t_bench *bench);
-void	pb(t_node **a, t_node **b, t_bench *bench);
-void	rra(t_node **a, t_bench *bench);
-void	rrb(t_node **b, t_bench *bench);
-void	rrr(t_node **a, t_node **b, t_bench *bench);
-void	ra(t_node **a, t_bench *bench);
-void	rb(t_node **b, t_bench *bench);
-void	rr(t_node **a, t_node **b, t_bench *bench);
-void	sa(t_node **a, t_bench *bench);
-void	sb(t_node **b, t_bench *bench);
-void	ss(t_node **a, t_node **b, t_bench *bench);
+/* ************************************************************************** */
+/*                                STACK                                       */
+/* ************************************************************************** */
 
-char	*ft_strjoin(int size, char **strs, char *sep);
-char	**ft_split(char const *s, char c);
-int		ft_strlen(const char *str);
-long	ft_atoi_safe(const char *nptr, int *number);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
-int		is_valid(char *str);
-int		check_nember(char **str, int size);
+t_stack	*stack_new(int value);
+t_stack	*stack_last(t_stack *stack);
+void	stack_add_back(t_stack **stack, t_stack *new_stack);
+int		stack_size(t_stack *stack);
+void	stack_clear(t_stack **stack);
+
+/* ************************************************************************** */
+/*                               OPERATIONS                                   */
+/* ************************************************************************** */
+
+void	pa(t_data *data);
+void	pb(t_data *data);
+void	sa(t_data *data);
+void	sb(t_data *data);
+void	ss(t_data *data);
+void	ra(t_data *data);
+void	rb(t_data *data);
+void	rr(t_data *data);
+void	rra(t_data *data);
+void	rrb(t_data *data);
+void	rrr(t_data *data);
+
+/* ************************************************************************** */
+/*                                PARSING                                     */
+/* ************************************************************************** */
+
 int		parsing(char **str, int size, t_data *data);
 int		parse_flags(t_config *config, char **str, int size);
-int		parse_nembers(char **str, int size, t_node **stack);
-int		check_dup(int nbr, t_node *node);
-int		fill_data(t_node **stack, char *str);
-void	indexing(t_node *stack);
+int		parse_nembers(char **str, int size, t_stack **stack);
+void	indexing(t_stack *stack);
 
-t_node	*stack_new(int value);
-t_node	*stack_last(t_node *stack);
-void	stack_add_back(t_node **stack, t_node *new);
-int		stack_size(t_node *node);
-void	stack_clear(t_node **node);
+/* ************************************************************************** */
+/*                                  SORT                                      */
+/* ************************************************************************** */
 
-void	sort(t_data *data, double dis);
+void	sort(t_data *data, double disorder);
+void	simple_sort(t_data *data);
+void	medium_sort(t_data *data);
+void	complex_sort(t_data *data);
+void	adaptive_sort(t_data *data, double disorder);
+double	disorder(t_stack *stack_a);
+int		sqrt_ceil(int number);
+int		find_pos(t_stack *stack, int value);
+void	mov_max_index_to_top(t_data *data, int max);
 
-int		max_bits(t_node *stack);
-void	complex(t_node **stack_a, t_node *stack_b, t_bench *bench);
-double	disorder(t_node *stack_a);
-void	adaptive(t_node **stack_a, t_node **stack_b, t_bench *bench, double dis);
+/* ************************************************************************** */
+/*                                 UTILS                                      */
+/* ************************************************************************** */
 
-void	sortmedium(t_node **stack_a, t_node **stack_b, t_bench *bench);
-void	simplesort(t_node **stack_a, t_node **stack_b, t_bench *bench);
-int		roverserotate(t_node **node);
-int		rotate(t_node **node);
-int		swap(t_node **node);
-int		is_sorted(t_node **stack_a);
-int		sqrt_ceil(int n);
-int		stack_size(t_node *stack);
-void	mov_max_index_to_top(t_node **b, int max, t_bench *bench);
-int		find_pos(t_node *lst, int value);
+char	*ft_strjoin(int size, char **strs, char *sep);
+char	**ft_split(char const *str, char delimiter);
+int		ft_strlen(const char *str);
+long	ft_atoi_safe(const char *str, int *error);
+char	*ft_substr(char const *str, unsigned int start, size_t len);
+int		is_valid(char *str);
+int		check_dup(int number, t_stack *stack);
+int		fill_data(t_stack **stack, char *str);
+int		is_sorted(t_stack **stack);
+int		max_bits(t_stack *stack);
 
-void	print_disorder(double nbr);
-void	print_strategy(t_config	*config, double desorder);
+/* ************************************************************************** */
+/*                              BENCHMARK                                     */
+/* ************************************************************************** */
+
+void	print_disorder(double disorder);
+void	print_strategy(t_config *config, double disorder);
 void	print_bench(t_data *data, double disorder);
+
+/* ************************************************************************** */
+/*                         OTHER INTERNAL HELPERS                             */
+/* ************************************************************************** */
 
 int		ft_printf(const char *format, ...);
 int		ft_printferr(const char *format, ...);
 int		ft_putchar(char c);
-int		ft_putnbr(int n);
+int		ft_putnbr(int number);
 int		ft_putstr(char *str);
 
 #endif

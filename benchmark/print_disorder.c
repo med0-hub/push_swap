@@ -12,19 +12,19 @@
 
 #include "push_swap.h"
 
-void	print_disorder(double nbr)
+void	print_disorder(double disorder)
 {
 	double	rest_of_nbr;
 
-	if (nbr == 0)
+	if (disorder == 0)
 	{
 		ft_printferr("[bench] disorder:  0.00%%\n");
 		return ;
 	}
-	nbr = nbr * 100;
-	ft_printferr("[bench] disorder:  %d", (int)nbr);
+	disorder = disorder * 100;
+	ft_printferr("[bench] disorder:  %d", (int)disorder);
 	ft_printferr(".");
-	rest_of_nbr = nbr - (int)nbr;
+	rest_of_nbr = disorder - (int)disorder;
 	rest_of_nbr = rest_of_nbr * 100;
 	ft_printferr("%d%%\n", (int)rest_of_nbr);
 }

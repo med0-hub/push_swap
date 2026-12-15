@@ -16,6 +16,7 @@ int	parsing(char **str, int size, t_data *data)
 {
 	int	start_nbr;
 
+	*data = (t_data){0};
 	start_nbr = parse_flags(&data->config, str, size);
 	if (start_nbr == -1)
 		return (-1);
