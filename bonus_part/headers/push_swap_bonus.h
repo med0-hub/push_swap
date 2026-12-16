@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/15 22:19:07 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 22:39:20 by username        ###   ########.fr        */
+/*   Updated: 2026/12/16 11:59:49 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include <stdlib.h>
 
-typedef struct s_node
+typedef struct s_stack
 {
 	int				value;
 	struct s_node	*next;
@@ -61,13 +61,12 @@ void	rr(t_stack **a, t_stack **b, t_bench *bench);
 void	rra(t_stack **a, t_bench *bench);
 void	rrb(t_stack **b, t_bench *bench);
 void	rrr(t_stack **a, t_stack **b, t_bench *bench);
-
 /* ************************************************************************** */
-/*                                PARSING                                     */
+/*                                PARSING   && CHEKER                         */
 /* ************************************************************************** */
 
-int	parsing(char **str, int size, t_stack **stack_a);
-
+int		parsing(char **str, int size, t_stack **stack_a);
+void	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
 /* ************************************************************************** */
 /*                                 UTILS                                      */
 /* ************************************************************************** */
@@ -80,11 +79,5 @@ char	*ft_substr(char const *str, unsigned int start, size_t len);
 int		is_valid(char *str);
 int		check_dup(int number, t_stack *stack);
 int		fill_data(t_stack **stack, char *str);
-int		is_sorted(t_stack **stack);
-
-/* ************************************************************************** */
-/*                                 CHECKER                                    */
-/* ************************************************************************** */
-void	opercompar(t_stack **stack_a, t_stack **stack_b, t_bench *bench, char *opera);
-void	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
+int		ft_strcmp(const char *s1, const char *s2);
 #endif

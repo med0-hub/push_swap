@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: yaait-sa <yaait-sa@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/06 06:24:45 by username          #+#    #+#             */
-/*   Updated: 2026/11/12 12:04:50 by yaait-sa         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   get_next_line.c                                   :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/06 06:24:45 by username         #+#    #+#              */
+/*   Updated: 2026/12/16 11:38:35 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	*read_buffeer(char *buffer, char *stash, int fd)
 	bytes = 1;
 	while (bytes > 0 && !ft_strchr(buffer, '\n'))
 	{
-		bytes = read(fd, buffer,500);
+		bytes = read(fd, buffer, 500);
 		if (bytes < 0)
 		{
 			free(stash);

@@ -20,10 +20,7 @@ int	main(int argc, char **argv)
 	char	*line;
 
 	stack_b = NULL;
-	bench = (t_bench)
-	{
-		0
-	};
+	bench = (t_bench){0};
 	if (parsing(argv + 1, argc - 1, &stack_a) == -1)
 	{
 		write(1, "Error\n", 6);

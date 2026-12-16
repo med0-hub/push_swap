@@ -1,18 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   checker.c                                         :+:      :+:    :+:    */
+/*   checker.c                                          :+:      :+:    :+:   */
 /*                                                   +:+ +:+         +:+      */
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/15 22:17:09 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 22:47:03 by username        ###   ########.fr        */
+/*   Updated: 2026/12/16 12:09:16 by yaait-sa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap_bonus.h"
 
-void	opercompar(t_stack **stack_a, t_stack **stack_b, t_bench *bench, char *opera)
+void	opercompar(t_stack **stack_a, t_stack **stack_b,
+		t_bench	*bench, char *opera)
 {
 	if (ft_strcmp(opera, "pa\n"))
 		pa(stack_b, stack_a, bench);
