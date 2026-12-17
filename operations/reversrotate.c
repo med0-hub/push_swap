@@ -1,24 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   reversrotate.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/28 18:23:34 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   reversrotate.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 18:23:34 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 10:23:20 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	roverserotate(t_stack **node)
+void	reverse_rotate_stack(t_stack **node)
 {
 	t_stack	*temp;
 	t_stack	*cat;
 
 	if (!node || !*node || !(*node)->next)
-		return (0);
+		return ;
 	temp = *node;
 	while (temp->next)
 	{
@@ -28,23 +28,29 @@ int	roverserotate(t_stack **node)
 	cat->next = NULL;
 	temp->next = *node;
 	*node = temp;
-	return (1);
 }
 
-void	rra(t_stack **a)
+void	rra(t_data *data)
 {
-	if (roverserotate(a))
+	reverse_rotate_stack(&data->a);
+	if (data->op == 1)
 		write(1, "rra\n", 4);
+	data->bench.rra++;
 }
 
-void	rrb(t_stack **b)
+void	rrb(t_data *data)
 {
-	if (roverserotate(b))
+	reverse_rotate_stack(&data->b);
+	if (data->op == 1)
 		write(1, "rrb\n", 4);
+	data->bench.rrb++;
 }
 
-void	rrr(t_stack **a, t_stack **b)
+void	rrr(t_data *data)
 {
-	if (roverserotate(a) || roverserotate(b))
+	reverse_rotate_stack(&data->a);
+	reverse_rotate_stack(&data->b);
+	if (data->op == 1)
 		write(1, "rrr\n", 4);
+	data->bench.rrr++;
 }

@@ -20,8 +20,8 @@
 
 char	*get_next_line(int fd);
 char	*ft_strchr(char *s, char c);
-size_t	ft_strlen(const char *s);
-char	*ft_strjoin(char *stash, char *buffer);
+size_t	gnl_strlen(const char *s);
+char	*gnl_strjoin(char *stash, char *buffer);
 char	*extract_len(char *stash);
 char	*update_stash(char *stash);
 

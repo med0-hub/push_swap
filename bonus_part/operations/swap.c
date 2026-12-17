@@ -10,40 +10,43 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "headers/push_swap_bonus.h"
 
-int	swap(t_stack **node)
+void swap(t_stack **node)
 {
 	t_stack	*first;
 	t_stack	*second;
 
 	if (!node || !*node || !(*node)->next)
-		return (0);
+		return ;
 	first = *node;
 	second = (*node)->next;
 	first->next = second->next;
 	*node = second;
 	(*node)->next = first;
-	return (1);
 }
 
 void	sa(t_stack **a, t_bench *bench)
 {
-	if (swap(a) && bench->op == 1)
+	swap(a);
+	if (bench->op == 1)
 		write(1, "sa\n", 3);
 	bench->sa++;
 }
 
 void	sb(t_stack **b, t_bench *bench)
 {
-	if (swap(b) && bench->op == 1)
+	swap(b);
+	if (bench->op == 1)
 		write(1, "sb\n", 3);
 	bench->sb++;
 }
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (swap(a) || swap(b) && bench->op == 1)
+	swap(a);
+	swap(b);
+	if (bench->op == 1)
 		write(1, "ss\n", 3);
 	bench->ss++;
 }

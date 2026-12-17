@@ -14,11 +14,12 @@
 # define PUSH_SWAP_BONUS_H
 
 # include <stdlib.h>
+# include "get_next_line.h"
 
 typedef struct s_stack
 {
 	int				value;
-	struct s_node	*next;
+	struct s_stack	*next;
 }	t_stack;
 
 typedef struct s_bench
@@ -80,4 +81,5 @@ int		is_valid(char *str);
 int		check_dup(int number, t_stack *stack);
 int		fill_data(t_stack **stack, char *str);
 int		ft_strcmp(const char *s1, const char *s2);
+
 #endif

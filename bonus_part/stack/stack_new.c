@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "headers/push_swap_bonus.h"
 
 t_stack	*stack_new(int value)
 {

@@ -10,15 +10,15 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "headers/push_swap_bonus.h"
 
-int	rotate(t_stack **node)
+void	rotate(t_stack **node)
 {
 	t_stack	*start;
 	t_stack	*end;
 
 	if (!node || !*node || !(*node)->next)
-		return (0);
+		return ;
 	end = (*node)->next;
 	start = end;
 	while (end->next != NULL)
@@ -26,26 +26,29 @@ int	rotate(t_stack **node)
 	end->next = *node;
 	(*node)->next = NULL;
 	*node = start;
-	return (1);
 }
 
 void	ra(t_stack **a, t_bench *bench)
 {
-	if (rotate(a) && bench->op == 1)
+	rotate(a);
+	if (bench->op == 1)
 		write(1, "ra\n", 3);
 	bench->ra++;
 }
 
 void	rb(t_stack **b, t_bench *bench)
 {
-	if (rotate(b) && bench->op == 1)
+	rotate(b);
+	if (bench->op == 1)
 		write(1, "rb\n", 3);
 	bench->rb++;
 }
 
 void	rr(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (rotate(a) || rotate(b) && bench->op == 1)
+	rotate(a);
+	rotate(b);
+	if (bench->op == 1)
 		write(1, "rr\n", 3);
 	bench->rr++;
 }

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "headers/get_next_line.h"
 
 char	*read_buffeer(char *buffer, char *stash, int fd)
 {
@@ -30,7 +30,7 @@ char	*read_buffeer(char *buffer, char *stash, int fd)
 		buffer[bytes] = '\0';
 		if (bytes == 0)
 			break ;
-		temp = ft_strjoin(stash, buffer);
+		temp = gnl_strjoin(stash, buffer);
 		free(stash);
 		if (!temp)
 			return (NULL);

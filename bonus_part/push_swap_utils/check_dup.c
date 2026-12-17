@@ -1,23 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   strcmp.c                                          :+:      :+:    :+:    */
+/*   check_dup.c                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/15 22:32:55 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 22:32:55 by username        ###   ########.fr        */
+/*   Created: 2026/12/15 22:21:45 by username         #+#    #+#              */
+/*   Updated: 2026/12/15 22:25:25 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "headers/push_swap_bonus.h"
 
-int	ft_strcmp(const char *s1, const char *s2)
+int	check_dup(int nbr, t_stack *node)
 {
-	size_t	i;
+	t_stack	*count;
 
-	i = 0;
-	while (s1[i] && s1[i] == s2[i])
-		i++;
-	return ((unsigned char) s1[i] - (unsigned char) s2[i]);
+	if (!node)
+		return (0);
+	while (node)
+	{
+		count = node->next;
+		if (node->value == nbr)
+			return (1);
+		node = count;
+	}
+	return (0);
 }

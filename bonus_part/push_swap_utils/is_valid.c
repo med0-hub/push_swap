@@ -1,32 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   fill_data.c                                       :+:      :+:    :+:    */
+/*   is_valid.c                                        :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/15 22:18:14 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 22:48:10 by username        ###   ########.fr        */
+/*   Created: 2026/12/15 22:18:33 by username         #+#    #+#              */
+/*   Updated: 2026/12/15 22:18:33 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "headers/push_swap_bonus.h"
 
-int	fill_data(t_stack **stack, char *str)
+int	is_valid(char *str)
 {
-	t_stack	*node;
-	int		error;
-	int		nbr;
+	int	i;
 
-	error = 0;
-	nbr = ft_atoi_safe(str, &error);
-	if (error == 1)
-		return (-1);
-	if (check_dup(nbr, *stack) == 1)
-		return (-1);
-	node = stack_new(nbr);
-	if (!node)
-		return (-1);
-	stack_add_back(stack, node);
+	i = 0;
+	if (str[i] == '+' || str[i] == '-')
+		i++;
+	if (str[i] == '\0')
+		return (1);
+	while (str[i])
+	{
+		if (str[i] < '0' || str[i] > '9')
+			return (1);
+		i++;
+	}
 	return (0);
 }

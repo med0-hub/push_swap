@@ -10,12 +10,12 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "headers/push_swap_bonus.h"
 
 void	opercompar(t_stack **stack_a, t_stack **stack_b,
 		t_bench	*bench, char *opera)
 {
-	if (ft_strcmp(opera, "pa\n"))
+	if (ft_strcmp(opera, "pa\n") == 0)
 		pa(stack_b, stack_a, bench);
 	else if (ft_strcmp(opera, "pb\n") == 0)
 		pb(stack_a, stack_b, bench);
@@ -67,7 +67,7 @@ void	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 		opercompar(stack_a, stack_b, bench, opera);
 		opera = get_next_line(0);
 	}
-	if (is_sorted(*stack_a) && !stack_b)
+	if (is_sorted(*stack_a) && !(*stack_b))
 		write(1, "OK\n", 3);
 	else
 		write(1, "KO\n", 3);

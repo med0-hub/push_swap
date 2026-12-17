@@ -1,46 +1,52 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   swap.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/28 18:29:06 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 22:21:45 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   swap.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 18:29:06 by username          #+#    #+#             */
+/*   Updated: 2026/12/13 10:26:59 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	swap(t_stack **node)
+void	swap_stack(t_stack **node)
 {
 	t_stack	*first;
 	t_stack	*second;
 
 	if (!node || !*node || !(*node)->next)
-		return (0);
+		return ;
 	first = *node;
 	second = (*node)->next;
 	first->next = second->next;
 	*node = second;
 	(*node)->next = first;
-	return (1);
 }
 
-void	sa(t_stack **a)
+void	sa(t_data *data)
 {
-	if (swap(a))
+	swap_stack(&data->a);
+	if (data->op == 1)
 		write(1, "sa\n", 3);
+	data->bench.sa++;
 }
 
-void	sb(t_stack **b)
+void	sb(t_data *data)
 {
-	if (swap(b))
+	swap_stack(&data->b);
+	if (data->op == 1)
 		write(1, "sb\n", 3);
+	data->bench.sb++;
 }
 
-void	ss(t_stack **a, t_stack **b)
+void	ss(t_data *data)
 {
-	if (swap(a) || swap(b))
+	swap_stack(&data->a);
+	swap_stack(&data->b);
+	if (data->op == 1)
 		write(1, "ss\n", 3);
+	data->bench.ss++;
 }

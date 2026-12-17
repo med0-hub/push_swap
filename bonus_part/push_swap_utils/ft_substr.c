@@ -1,31 +1,40 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   is_valid.c                                        :+:      :+:    :+:    */
+/*   ft_substr.c                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/15 22:18:33 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 22:18:33 by username        ###   ########.fr        */
+/*   Created: 2026/12/15 22:48:20 by username         #+#    #+#              */
+/*   Updated: 2026/12/15 22:50:50 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "headers/push_swap_bonus.h"
 
-int	is_valid(char *str)
+char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	int	i;
+	char	*str;
+	size_t	i;
+	size_t	slen;
 
+	if (!s)
+		return (NULL);
+	slen = ft_strlen(s);
+	if (start >= slen)
+		return (NULL);
+	if (len > slen - start)
+		len = slen - start;
+	str = malloc(sizeof(char)*len + 1);
+	if (!str)
+		return (NULL);
 	i = 0;
-	if (str[i] == '+' || str[i] == '-')
-		i++;
-	if (str[i] == '\0')
-		return (1);
-	while (str[i])
+	while (s[start] && i < len)
 	{
-		if (str[i] < '0' || str[i] > '9')
-			return (1);
+		str[i] = s[start];
 		i++;
+		start++;
 	}
-	return (0);
+	str[i] = '\0';
+	return (str);
 }

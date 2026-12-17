@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "headers/push_swap_bonus.h"
 
 int	parse_nembers(char **str, int size, t_stack **stack)
 {

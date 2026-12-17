@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "headers/get_next_line.h"
 
 char	*ft_strchr(char *s, char c)
 {
@@ -26,7 +26,7 @@ char	*ft_strchr(char *s, char c)
 	return (NULL);
 }
 
-size_t	ft_strlen(const char *s)
+size_t	gnl_strlen(const char *s)
 {
 	size_t	i;
 
@@ -36,14 +36,14 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-char	*ft_strjoin(char *stash, char *buffer)
+char	*gnl_strjoin(char *stash, char *buffer)
 {
 	char	*str;
 	size_t	i;
 	size_t	j;
 
-	i = ft_strlen(stash);
-	j = ft_strlen(buffer);
+	i = gnl_strlen(stash);
+	j = gnl_strlen(buffer);
 	str = malloc(i + j + 1);
 	if (!str)
 		return (NULL);
@@ -75,7 +75,7 @@ char	*extract_len(char *stash)
 	if (newline)
 		len = newline - stash + 1;
 	else
-		len = ft_strlen(stash);
+		len = gnl_strlen(stash);
 	line = malloc(len + 1);
 	if (!line)
 		return (NULL);
@@ -98,7 +98,7 @@ char	*update_stash(char *stash)
 	if (!newline)
 		return (NULL);
 	newline++;
-	i = ft_strlen(newline);
+	i = gnl_strlen(newline);
 	new_stash = malloc(i + 1);
 	if (!new_stash)
 		return (NULL);

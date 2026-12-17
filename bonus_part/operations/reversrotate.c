@@ -10,15 +10,15 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "headers/push_swap_bonus.h"
 
-int	roverserotate(t_stack **node)
+void	roverserotate(t_stack **node)
 {
 	t_stack	*temp;
 	t_stack	*cat;
 
 	if (!node || !*node || !(*node)->next)
-		return (0);
+		return ;
 	temp = *node;
 	while (temp->next)
 	{
@@ -28,26 +28,29 @@ int	roverserotate(t_stack **node)
 	cat->next = NULL;
 	temp->next = *node;
 	*node = temp;
-	return (1);
 }
 
 void	rra(t_stack **a, t_bench *bench)
 {
-	if (roverserotate(a) && bench->op == 1)
+	roverserotate(a);
+	if (bench->op == 1)
 		write(1, "rra\n", 4);
 	bench->rra++;
 }
 
 void	rrb(t_stack **b, t_bench *bench)
 {
-	if (roverserotate(b) && bench->op == 1)
+	roverserotate(b);
+	if (bench->op == 1)
 		write(1, "rrb\n", 4);
 	bench->rrb++;
 }
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (roverserotate(a) || roverserotate(b) && bench->op == 1)
+	roverserotate(a);
+	roverserotate(b);
+	if (bench->op == 1)
 		write(1, "rrr\n", 4);
 	bench->rrr++;
 }

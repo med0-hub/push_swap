@@ -1,40 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   ft_substr.c                                       :+:      :+:    :+:    */
+/*   strcmp.c                                          :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/15 22:48:20 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 22:50:50 by username        ###   ########.fr        */
+/*   Created: 2026/12/15 22:32:55 by username         #+#    #+#              */
+/*   Updated: 2026/12/15 22:32:55 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "headers/push_swap_bonus.h"
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+int	ft_strcmp(const char *s1, const char *s2)
 {
-	char	*str;
 	size_t	i;
-	size_t	slen;
 
-	if (!s)
-		return (NULL);
-	slen = ft_strlen(s);
-	if (start >= slen)
-		return (NULL);
-	if (len > slen - start)
-		len = slen - start;
-	str = malloc(sizeof(char)*len + 1);
-	if (!str)
-		return (NULL);
 	i = 0;
-	while (s[start] && i < len)
-	{
-		str[i] = s[start];
+	while (s1[i] && s1[i] == s2[i])
 		i++;
-		start++;
-	}
-	str[i] = '\0';
-	return (str);
+	return ((unsigned char) s1[i] - (unsigned char) s2[i]);
 }
