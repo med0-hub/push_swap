@@ -14,6 +14,14 @@
 
 void	sort(t_data *data, double disorder)
 {
+	int	size;
+
+	size = stack_size(data->a);
+	if (size >= 2 && size <= 5)
+	{
+		small_sort(data);
+		return ;
+	}
 	if (data->config.strategy == 0)
 		adaptive_sort(data, disorder);
 	else if (data->config.strategy == 1)

@@ -19,6 +19,7 @@ PARSING_SRCS	= parsing/parse_flags.c \
 				  parsing/parsing.c \
 				  parsing/indexing.c
 SORT_SRCS		= sort/simple_sort.c \
+				  sort/small_sort.c \
 				  sort/medium_sort.c \
 				  sort/medium_utils.c \
 				  sort/complex_sort.c \

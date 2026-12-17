@@ -96,6 +96,7 @@ void	indexing(t_stack *stack);
 /* ************************************************************************** */
 
 void	sort(t_data *data, double disorder);
+void	small_sort(t_data *data);
 void	simple_sort(t_data *data);
 void	medium_sort(t_data *data);
 void	complex_sort(t_data *data);

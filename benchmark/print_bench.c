@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 14:23:05 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/13 18:24:45 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/17 13:18:01 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,9 @@ static void	print_ops(t_bench *bench)
 
 void	print_bench(t_data *data, double disorder)
 {
+	int	size;
+
+	size = stack_size(data->a);
 	print_disorder(disorder);
 	print_strategy(&data->config, disorder);
 	ft_printferr("[bench] total_ops:  %d\n", total_ops(&data->bench));

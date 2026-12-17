@@ -1,6 +1,6 @@
 #!/bin/bash
 
-ARG=$(shuf -i 0-9999 -n 500 | tr '\n' ' ')
+ARG=$(shuf -i 0-9999 -n 5 | tr '\n' ' ')
 
 ./push_swap --bench $ARG
 
