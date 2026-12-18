@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/17 12:03:14 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:26:11 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,12 +38,12 @@ int	main(int argc, char **argv)
 	data = (t_data){0};
 	if (argc < 2)
 	{
-		printf("Usage: ./push_swap [flags] numbers\n");
+		ft_printf("Usage: ./push_swap [flags] numbers\n");
 		return (0);
 	}
 	if (parsing(argv + 1, argc - 1, &data) == -1)
 	{
-		printf("Error\n");
+		ft_printf("Error\n");
 		clear_stacks(&data);
 		return (1);
 	}
