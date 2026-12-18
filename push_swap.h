@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:41:10 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/15 10:45:00 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:12:15 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ typedef struct s_bench
 	int	rra;
 	int	rrb;
 	int	rrr;
+	int op;
 }	t_bench;
 
 typedef struct s_data

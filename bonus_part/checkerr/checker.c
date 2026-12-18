@@ -1,0 +1,74 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   checker.c                                          :+:      :+:    :+:   */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/15 22:17:09 by username         #+#    #+#              */
+/*   Updated: 2026/12/16 12:09:16 by yaait-sa         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "headers/push_swap_bonus.h"
+
+void	opercompar(t_stack **stack_a, t_stack **stack_b,
+		t_bench	*bench, char *opera)
+{
+	if (ft_strcmp(opera, "pa\n") == 0)
+		pa(stack_b, stack_a, bench);
+	else if (ft_strcmp(opera, "pb\n") == 0)
+		pb(stack_a, stack_b, bench);
+	else if (ft_strcmp(opera, "rra\n") == 0)
+		rra(stack_a, bench);
+	else if (ft_strcmp(opera, "rrb\n") == 0)
+		rrb(stack_b, bench);
+	else if (ft_strcmp(opera, "rrr\n") == 0)
+		rrr(stack_a, stack_b, bench);
+	else if (ft_strcmp(opera, "ra\n") == 0)
+		ra(stack_a, bench);
+	else if (ft_strcmp(opera, "rb\n") == 0)
+		rb(stack_b, bench);
+	else if (ft_strcmp(opera, "rr\n") == 0)
+		rr(stack_a, stack_b, bench);
+	else if (ft_strcmp(opera, "sa\n") == 0)
+		sa(stack_a, bench);
+	else if (ft_strcmp(opera, "sb\n") == 0)
+		sb(stack_b, bench);
+	else if (ft_strcmp(opera, "ss\n") == 0)
+		ss(stack_a, stack_b, bench);
+}
+
+int	is_sorted(t_stack *stack_a)
+{
+	t_stack	*temp;
+
+	while (stack_a->next)
+	{
+		temp = stack_a->next;
+		while (temp)
+		{
+			if (stack_a->value > temp->value)
+				return (0);
+			temp = temp->next;
+		}
+		stack_a = stack_a->next;
+	}
+	return (1);
+}
+
+void	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
+{
+	char	*opera;
+
+	opera = get_next_line(0);
+	while (opera)
+	{
+		opercompar(stack_a, stack_b, bench, opera);
+		opera = get_next_line(0);
+	}
+	if (is_sorted(*stack_a) && !(*stack_b))
+		write(1, "OK\n", 3);
+	else
+		write(1, "KO\n", 3);
+}

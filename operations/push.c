@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:28:11 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 10:21:08 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:16:23 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ void	pa(t_data *data)
 	temp_a->next = data->a;
 	data->a = temp_a;
 	data->b = temp_b;
-	write(1, "pa\n", 3);
+	if (data->bench.op == 1)
+		write(1, "pa\n", 3);
 	data->bench.pa++;
 }
 
@@ -40,6 +41,7 @@ void	pb(t_data *data)
 	temp_b->next = data->b;
 	data->b = temp_b;
 	data->a = temp_a;
-	write(1, "pb\n", 3);
+	if (data->bench.op == 1)
+		write(1, "pb\n", 3);
 	data->bench.pb++;
 }
