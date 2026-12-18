@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:17:20 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/12 15:32:19 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:40:21 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 static void	init_strategy(t_config *config)
 {
 	config->if_strategy = false;
-	config->if_bench = false;
 	config->strategy = 0;
 	config->bench = 0;
 }
@@ -55,10 +54,9 @@ int	parse_flags(t_config *config, char **str, int size)
 	{
 		if (ft_strcmp("--bench", str[i]) == 0)
 		{
-			if (config->if_bench == true)
+			if (config->bench == 1)
 				return (-1);
 			config->bench = 1;
-			config->if_bench = true;
 		}
 		else
 		{

@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:41:10 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/18 10:12:15 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:10:58 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@
 typedef struct s_config
 {
 	bool	if_strategy;
-	bool	if_bench;
 	int		strategy;
 	int		bench;
 }	t_config;
@@ -46,7 +45,7 @@ typedef struct s_bench
 	int	rra;
 	int	rrb;
 	int	rrr;
-	int op;
+	int	op;
 }	t_bench;
 
 typedef struct s_data
