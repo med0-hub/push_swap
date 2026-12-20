@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:51:04 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/10 12:35:25 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/20 20:23:52 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ int	parsing(char **str, int size, t_data *data)
 {
 	int	start_nbr;
 
-	*data = (t_data){0};
 	start_nbr = parse_flags(&data->config, str, size);
 	if (start_nbr == -1)
 		return (-1);
