@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   get_next_line.c                                   :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/06 06:24:45 by username         #+#    #+#              */
-/*   Updated: 2026/12/16 11:38:35 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/06 06:24:45 by username          #+#    #+#             */
+/*   Updated: 2026/12/20 16:34:21 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	*read_buffeer(char *buffer, char *stash, int fd)
 	bytes = 1;
 	while (bytes > 0 && !ft_strchr(buffer, '\n'))
 	{
-		bytes = read(fd, buffer, 500);
+		bytes = read(fd, buffer, 10);
 		if (bytes < 0)
 		{
 			free(stash);
@@ -79,7 +79,7 @@ char	*get_next_line(int fd)
 	}
 	if (!ft_strchr(stash, '\n'))
 	{
-		buffer = malloc(500);
+		buffer = malloc(10);
 		if (!buffer)
 			return (NULL);
 		stash = read_buffeer(buffer, stash, fd);

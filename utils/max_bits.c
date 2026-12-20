@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:50:05 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/20 14:41:01 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:06:38 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	max_bits(t_stack *stack)
 	int	c;
 
 	size = stack_size(stack);
-	bits = size;
+	bits = size - 1;
 	c = 0;
 	while (bits > 0)
 	{

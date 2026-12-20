@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:06:46 by username          #+#    #+#             */
-/*   Updated: 2026/12/19 20:39:15 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:57:18 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ int	main(int argc, char **argv)
 		clear_stacks(&data);
 		return (1);
 	}
+	ft_printf("%d\n\n\n", stack_size(data.a));
 	dis = disorder(data.a);
 	data.bench.op = 1;
 	if (dis > 0)
