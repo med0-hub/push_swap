@@ -266,6 +266,6 @@ All project code, algorithm choices, and generated operation sequences must be r
 | Login | Contribution |
 |---|---|
 | `mbelarab` | Parsing, stack handling, sorting strategies, benchmark features, complex algorithm, and project integration, README file. |
-| `<partner-login>` | operetions, simple and medium algorithms, disorder, checker. |
+| `yaait-sa` | operetions, simple and medium algorithms, disorder, checker. |
 
 Both learners should review this section and ensure that it accurately reflects their contributions before submission.
