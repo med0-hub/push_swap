@@ -1,10 +1,11 @@
 NAME		= push_swap
+BONUS_NAME	= checker
 
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 CPPFLAGS	= -I.
 
-MAIN_SRCS		= main.c
+MAIN_SRCS		= push_swap.c
 STACK_SRCS		= stack/stack_new.c \
 				  stack/stack_add_back.c \
 				  stack/stack_last.c \
@@ -33,7 +34,6 @@ UTILS_SRCS		= utils/ft_atoi_safe.c \
 				  utils/ft_substr.c \
 				  utils/check_dup.c \
 				  utils/is_valid.c \
-				  utils/is_sorted.c \
 				  utils/fill_data.c \
 				  utils/max_bits.c
 FT_PRINTF_SRCS	= ft_printf/ft_putchar.c \
@@ -53,20 +53,58 @@ SRCS		= $(MAIN_SRCS) $(STACK_SRCS) $(OPERATIONS_SRCS) \
 OBJS		= $(SRCS:.c=.o)
 HEADERS		= push_swap.h ft_printf/ft_printf.h
 
+BONUS_SRCS		= bonus_part/checker.c \
+				  bonus_part/checkerr/checker.c \
+				  bonus_part/get_the_line/get_next_line.c \
+				  bonus_part/get_the_line/get_next_line_utils.c \
+				  bonus_part/operations/push.c \
+				  bonus_part/operations/reversrotate.c \
+				  bonus_part/operations/rotate.c \
+				  bonus_part/operations/swap.c \
+				  bonus_part/parsing/parsing.c \
+				  bonus_part/push_swap_utils/check_dup.c \
+				  bonus_part/push_swap_utils/fill_data.c \
+				  bonus_part/push_swap_utils/ft_atoi.c \
+				  bonus_part/push_swap_utils/ft_split.c \
+				  bonus_part/push_swap_utils/ft_strjoin.c \
+				  bonus_part/push_swap_utils/ft_strlen.c \
+				  bonus_part/push_swap_utils/ft_substr.c \
+				  bonus_part/push_swap_utils/is_valid.c \
+				  bonus_part/push_swap_utils/strcmp.c \
+				  bonus_part/stack/stack_add_back.c \
+				  bonus_part/stack/stack_clear.c \
+				  bonus_part/stack/stack_last.c \
+				  bonus_part/stack/stack_new.c
+BONUS_OBJS		= $(BONUS_SRCS:.c=.o)
+BONUS_HEADERS	= bonus_part/headers/push_swap_bonus.h \
+				  bonus_part/headers/get_next_line.h
+
 all: $(NAME)
+
+bonus: all checker
+
+checker: $(BONUS_NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
+$(BONUS_NAME): $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $(BONUS_NAME)
+
 %.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
+bonus_part/%.o: bonus_part/%.c $(BONUS_HEADERS)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Ibonus_part -c $< -o $@
+
 clean:
-	rm -f $(OBJS)
+	rm -f $(OBJS) $(BONUS_OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(BONUS_NAME)
 
 re: fclean all
 
-.PHONY: all clean fclean re
+re_bonus: fclean bonus
+
+.PHONY: all bonus checker clean fclean re re_bonus

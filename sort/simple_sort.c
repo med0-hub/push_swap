@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   selectionsort.c                                    :+:      :+:    :+:   */
+/*   simple_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:20:05 by username          #+#    #+#             */
-/*   Updated: 2026/12/12 14:08:15 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/19 20:50:24 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,6 @@ void	simple_sort(t_data *data)
 	int		min_pos;
 	int		min;
 
-	if (!data->a || !is_sorted(&data->a))
-		return ;
 	while (data->a)
 	{
 		temp = data->a;

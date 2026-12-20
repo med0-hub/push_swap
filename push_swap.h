@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:41:10 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/18 11:10:58 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/19 20:43:49 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,7 +118,6 @@ char	*ft_substr(char const *str, unsigned int start, size_t len);
 int		is_valid(char *str);
 int		check_dup(int number, t_stack *stack);
 int		fill_data(t_stack **stack, char *str);
-int		is_sorted(t_stack **stack);
 int		max_bits(t_stack *stack);
 
 /* ************************************************************************** */

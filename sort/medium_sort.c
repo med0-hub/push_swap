@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   chunksort.c                                        :+:      :+:    :+:   */
+/*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 23:19:28 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 20:14:27 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/19 20:50:12 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,6 @@ void	medium_sort(t_data *data)
 	int	max_b;
 	int	chunk;
 
-	if (!data->a || !is_sorted(&data->a))
-		return ;
 	size = stack_size(data->a);
 	if (size <= 1)
 		return ;
