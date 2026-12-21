@@ -5,10 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 10:51:04 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/20 20:23:52 by mbelarab         ###   ########.fr       */
+/*   Created: 2026/12/21 23:20:07 by mbelarab          #+#    #+#             */
+/*   Updated: 2026/12/21 23:50:50 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "push_swap.h"
 
@@ -20,7 +21,6 @@ int	parsing(char **str, int size, t_data *data)
 	if (start_nbr == -1)
 		return (-1);
 	if (parse_nembers(str + start_nbr, size - start_nbr, &data->a) == -1)
-		return (-1);
 	indexing(data->a);
 	return (0);
 }

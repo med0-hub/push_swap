@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   is_valid.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 21:21:58 by mbelarab          #+#    #+#             */
-/*   Updated: 2026/12/03 23:15:13 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/21 23:47:00 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ int	is_valid(char *str)
 	int	i;
 
 	i = 0;
+	if (str[i] == '\0')
+		return (1);
 	if (str[i] == '+' || str[i] == '-')
 		i++;
 	if (str[i] == '\0')

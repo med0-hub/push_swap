@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 22:17:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/20 16:02:20 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/21 23:39:40 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,11 @@ int	main(int argc, char **argv)
 		stack_clear(&stack_b);
 		return (1);
 	}
-	checking(&stack_a, &stack_b, &bench);
+	if (checking(&stack_a, &stack_b, &bench) != -1)
+		return (0);
+	else
+	{
+		write(2, "Error\n", 6);
+		return (1);
+	}
 }

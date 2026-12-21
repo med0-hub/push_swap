@@ -6,13 +6,13 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 22:17:09 by username          #+#    #+#             */
-/*   Updated: 2026/12/21 20:17:41 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/21 23:41:17 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "headers/push_swap_bonus.h"
 
-void	opercompar(t_stack **stack_a, t_stack **stack_b,
+int	opercompar(t_stack **stack_a, t_stack **stack_b,
 		t_bench	*bench, char *opera)
 {
 	if (ft_strcmp(opera, "pa\n") == 0)
@@ -37,6 +37,9 @@ void	opercompar(t_stack **stack_a, t_stack **stack_b,
 		sb(stack_b, bench);
 	else if (ft_strcmp(opera, "ss\n") == 0)
 		ss(stack_a, stack_b, bench);
+	else
+		return (-1);
+	return (1);
 }
 
 int	is_sorted(t_stack *stack_a)
@@ -57,23 +60,28 @@ int	is_sorted(t_stack *stack_a)
 	return (1);
 }
 
-void	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
+int	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
 	char	*opera;
+	int		check;
 
 	opera = get_next_line(0);
 	if(!opera)
-	{
-		write(2, "Error\n",6);
-		return ;
-	}
+		return (-1);
 	while (opera)
 	{
-		opercompar(stack_a, stack_b, bench, opera);
-		opera = get_next_line(0);
+		check = opercompar(stack_a, stack_b, bench, opera);
+		if (check == 1)
+		{
+			free(opera);
+			opera = get_next_line(0);
+		}
+		else
+			return (-1);
 	}
 	if (is_sorted(*stack_a) && !(*stack_b))
 		write(1, "OK\n", 3);
 	else
 		write(1, "KO\n", 3);
+	return (1);
 }
