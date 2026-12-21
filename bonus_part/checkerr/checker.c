@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
+/*                                                        :::      ::::::::   */
 /*   checker.c                                          :+:      :+:    :+:   */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/15 22:17:09 by username         #+#    #+#              */
-/*   Updated: 2026/12/16 12:09:16 by yaait-sa         ###   ########.fr       */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 22:17:09 by username          #+#    #+#             */
+/*   Updated: 2026/12/21 20:17:41 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,11 @@ void	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 	char	*opera;
 
 	opera = get_next_line(0);
+	if(!opera)
+	{
+		write(2, "Error\n",6);
+		return ;
+	}
 	while (opera)
 	{
 		opercompar(stack_a, stack_b, bench, opera);
