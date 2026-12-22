@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/15 22:17:09 by username         #+#    #+#              */
-/*   Updated: 2026/12/22 09:14:01 by username        ###   ########.fr        */
+/*   Updated: 2026/12/22 09:52:35 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,13 +60,26 @@ int	is_sorted(t_stack *stack_a)
 	return (1);
 }
 
+int	check_opera(t_stack *stack_a, char *opera)
+{
+	if (!opera && is_sorted(stack_a))
+	{
+		write(1, "OK\n", 3);
+		return (1);
+	}
+	else if (!opera)
+		return (-1);
+	else
+		return (1);
+}
+
 int	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
 	char	*opera;
 	int		check;
 
 	opera = get_next_line(0);
-	if (!opera)
+	if (check_opera((*stack_a), opera) == -1)
 		return (-1);
 	while (opera)
 	{

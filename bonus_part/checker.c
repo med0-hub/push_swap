@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   checker.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/15 22:17:25 by username          #+#    #+#             */
-/*   Updated: 2026/12/22 00:25:23 by mbelarab         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   checker.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/15 22:17:25 by username         #+#    #+#              */
+/*   Updated: 2026/12/22 09:53:27 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ int	main(int argc, char **argv)
 	stack_a = NULL;
 	stack_b = NULL;
 	bench = (t_bench){0};
+	if (argc < 2)
+		return (0);
 	if (parsing(argv + 1, argc - 1, &stack_a) == -1)
 	{
 		write(2, "Error\n", 6);
@@ -41,7 +43,6 @@ int	main(int argc, char **argv)
 	else
 	{
 		clear_stacks(stack_a, stack_b);
-		write(2, "Error\n", 6);
-		return (1);
+		return (write(2, "Error\n", 6), 1);
 	}
 }
