@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 22:18:37 by username          #+#    #+#             */
-/*   Updated: 2026/12/21 20:06:03 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/22 00:19:46 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,22 @@ static void	free_tokens(char **tokens)
 		i++;
 	}
 	free(tokens);
+}
+
+int	is_empty_argument(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] != ' ' && str[i] != '\t'
+			&& str[i] != '\n' && str[i] != '\v'
+			&& str[i] != '\f' && str[i] != '\r')
+			return (0);
+		i++;
+	}
+	return (-1);
 }
 
 int	parse_nembers(char **str, int size, t_stack **stack)
@@ -52,7 +68,15 @@ int	parse_nembers(char **str, int size, t_stack **stack)
 }
 
 int	parsing(char **str, int size, t_stack **stack_a)
-{
+{	int	i;
+
+	i = 0;
+	while (i < size)
+	{
+		if (is_empty_argument(str[i]) == -1)
+			return (-1);
+		i++;
+	}
 	if (parse_nembers(str, size, stack_a) == -1)
 		return (-1);
 	return (0);

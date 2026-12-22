@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 06:24:45 by username          #+#    #+#             */
-/*   Updated: 2026/12/20 16:34:21 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/22 00:32:12 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,8 @@ char	*get_next_line(int fd)
 	char		*buffer;
 	char		*line;
 
+	if (fd == -1)
+		return (free(stash), stash = NULL, NULL);
 	if (!stash)
 	{
 		stash = malloc(1);

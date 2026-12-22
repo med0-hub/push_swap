@@ -6,7 +6,7 @@
 /*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 22:17:09 by username          #+#    #+#             */
-/*   Updated: 2026/12/21 23:41:17 by mbelarab         ###   ########.fr       */
+/*   Updated: 2026/12/22 00:35:02 by mbelarab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,10 @@ int	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 			opera = get_next_line(0);
 		}
 		else
-			return (-1);
+		{
+			get_next_line(-1);
+			return (free(opera), -1);
+		}
 	}
 	if (is_sorted(*stack_a) && !(*stack_b))
 		write(1, "OK\n", 3);
