@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parsing.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/15 22:18:37 by username          #+#    #+#             */
-/*   Updated: 2026/12/22 00:19:46 by mbelarab         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   parsing.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/15 22:18:37 by username         #+#    #+#              */
+/*   Updated: 2026/12/22 09:13:38 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,8 @@ int	parse_nembers(char **str, int size, t_stack **stack)
 }
 
 int	parsing(char **str, int size, t_stack **stack_a)
-{	int	i;
+{
+	int	i;
 
 	i = 0;
 	while (i < size)

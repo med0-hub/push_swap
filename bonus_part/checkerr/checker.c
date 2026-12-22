@@ -1,19 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   checker.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mbelarab <mbelarab>                        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/15 22:17:09 by username          #+#    #+#             */
-/*   Updated: 2026/12/22 00:35:02 by mbelarab         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   checker.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/15 22:17:09 by username         #+#    #+#              */
+/*   Updated: 2026/12/22 09:14:01 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "headers/push_swap_bonus.h"
 
 int	opercompar(t_stack **stack_a, t_stack **stack_b,
-		t_bench	*bench, char *opera)
+	t_bench	*bench, char *opera)
 {
 	if (ft_strcmp(opera, "pa\n") == 0)
 		pa(stack_b, stack_a, bench);
@@ -66,7 +66,7 @@ int	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 	int		check;
 
 	opera = get_next_line(0);
-	if(!opera)
+	if (!opera)
 		return (-1);
 	while (opera)
 	{
