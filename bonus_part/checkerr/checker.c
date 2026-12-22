@@ -67,33 +67,37 @@ int	check_opera(t_stack *stack_a, char *opera)
 		write(1, "OK\n", 3);
 		return (1);
 	}
+	else if (!opera && !is_sorted(stack_a))
+	{
+		write(1, "KO\n", 3);
+		return (1);
+	}
 	else if (!opera)
 		return (-1);
 	else
-		return (1);
+		return (2);
 }
 
 int	checking(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
 	char	*opera;
-	int		check;
+	int		cc;
 
 	opera = get_next_line(0);
-	if (check_opera((*stack_a), opera) == -1)
+	cc = check_opera((*stack_a), opera);
+	if (cc == -1)
 		return (-1);
+	else if (cc == 1)
+		return (1);
 	while (opera)
 	{
-		check = opercompar(stack_a, stack_b, bench, opera);
-		if (check == 1)
+		if (opercompar(stack_a, stack_b, bench, opera) == 1)
 		{
 			free(opera);
 			opera = get_next_line(0);
 		}
 		else
-		{
-			get_next_line(-1);
-			return (free(opera), -1);
-		}
+			return (get_next_line(-1), free(opera), -1);
 	}
 	if (is_sorted(*stack_a) && !(*stack_b))
 		write(1, "OK\n", 3);
